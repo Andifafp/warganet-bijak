@@ -4,383 +4,738 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Misi Warganet Bijak</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Misi Warganet Bijak: gamifikasi web materi Dampak Sosial Informatika untuk siswa kelas 6 SD.">
+<meta name="description" content="Misi Warganet Bijak: media gamifikasi berbasis web materi Dampak Sosial Internet untuk peserta didik kelas VI SD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap">
 <style>
-/* Layout: peta "Kota Digital" dengan tiga distrik misi; kartu skenario seperti layar ponsel; hadiah berupa lencana. */
 :root{
-  --bg:#F3F6FA;        /* langit pagi kota */
-  --surface:#FFFFFF;
-  --ink:#1D2340;
-  --muted:#5B6386;
-  --line:#D9DFEA;
-  --teal:#0B7A75;      /* warna utama: perisai */
-  --teal-ink:#FFFFFF;
-  --teal-soft:#DDF1EF;
-  --sun:#FF9F1C;       /* aksen: poin & energi */
-  --sun-soft:#FFF0DB;
-  --gold:#E9B10C;
-  --ok:#0F7B4F; --ok-bg:#DCF3E6;
-  --bad:#C23B4E; --bad-bg:#FBE3E6;
-  --d1:#3D7DD8; --d2:#0B7A75; --d3:#D9632B;   /* warna distrik */
-  --shadow:0 1px 0 rgba(29,35,64,.05),0 8px 20px rgba(29,35,64,.08);
-  --f:'Poppins',system-ui,sans-serif;
+  --bg:#EEF6FF; --surface:#FFFFFF; --ink:#1B2445; --muted:#5A6587; --line:#D6E2F2;
+  --pri:#2463C9; --pri-ink:#FFFFFF; --pri-soft:#DCE9FF;
+  --sun:#FFB020; --sun-soft:#FFF1D6; --gold:#F2B705;
+  --ok:#11804F; --ok-bg:#DDF5E8; --bad:#C2304A; --bad-bg:#FDE4E8;
+  --d1:#2F80ED; --d2:#11998E; --d3:#E5672F; --d4:#8E44C9;
+  --shadow:0 2px 0 rgba(27,36,69,.06),0 10px 24px rgba(27,36,69,.08);
+  --fh:'Fredoka','Nunito',system-ui,sans-serif; --fb:'Nunito',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#10142A;--surface:#1A2040;--ink:#E9ECF8;--muted:#A6AED0;--line:#2D3561;
-  --teal:#4FD1C5;--teal-ink:#0B1F22;--teal-soft:#123A3A;--sun:#FFB54D;--sun-soft:#3B2C12;--gold:#F5C842;
-  --ok:#5FD39A;--ok-bg:#143526;--bad:#FF8A9A;--bad-bg:#3A1A22;--d1:#7FA8FF;--d2:#4FD1C5;--d3:#FF9466;
-  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);color-scheme:dark}}
+  --bg:#0F1630;--surface:#18213F;--ink:#EAF0FF;--muted:#A7B3D6;--line:#2C3863;
+  --pri:#7AA7FF;--pri-ink:#0B1330;--pri-soft:#1E2E5C;--sun:#FFC24D;--sun-soft:#3A2D10;--gold:#FFD34D;
+  --ok:#5FD39A;--ok-bg:#143526;--bad:#FF8DA0;--bad-bg:#3D1A24;--d1:#7DB2FF;--d2:#4FD1C5;--d3:#FF9466;--d4:#C79BFF;
+  --shadow:0 2px 0 rgba(0,0,0,.3),0 10px 24px rgba(0,0,0,.35);color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#10142A;--surface:#1A2040;--ink:#E9ECF8;--muted:#A6AED0;--line:#2D3561;
-  --teal:#4FD1C5;--teal-ink:#0B1F22;--teal-soft:#123A3A;--sun:#FFB54D;--sun-soft:#3B2C12;--gold:#F5C842;
-  --ok:#5FD39A;--ok-bg:#143526;--bad:#FF8A9A;--bad-bg:#3A1A22;--d1:#7FA8FF;--d2:#4FD1C5;--d3:#FF9466;
-  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);color-scheme:dark}
-
+  --bg:#0F1630;--surface:#18213F;--ink:#EAF0FF;--muted:#A7B3D6;--line:#2C3863;
+  --pri:#7AA7FF;--pri-ink:#0B1330;--pri-soft:#1E2E5C;--sun:#FFC24D;--sun-soft:#3A2D10;--gold:#FFD34D;
+  --ok:#5FD39A;--ok-bg:#143526;--bad:#FF8DA0;--bad-bg:#3D1A24;--d1:#7DB2FF;--d2:#4FD1C5;--d3:#FF9466;--d4:#C79BFF;
+  --shadow:0 2px 0 rgba(0,0,0,.3),0 10px 24px rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
-body{margin:0;color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.6}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}
+body{margin:0;color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;font-weight:600}
+h1,h2,h3{font-family:var(--fh);line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.1rem}
-.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;white-space:nowrap}
-.nav a[aria-current="page"]{background:var(--teal);color:var(--teal-ink)}
-.xp{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem}
-.xp .pill{background:var(--sun-soft);color:var(--ink);padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--fh);font-weight:700;font-size:1.15rem}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:7px 11px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:800;font-size:.92rem;white-space:nowrap}
+.nav a[aria-current="page"]{background:var(--pri);color:var(--pri-ink)}
+.hud{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sun-soft);padding:4px 12px;border-radius:999px;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon-btn{border:2px solid var(--line);background:var(--surface);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;padding:0}
+.sync{font-size:.85rem;color:var(--muted);white-space:nowrap;font-weight:800;cursor:help}
 
-main{padding-block:26px 64px}
-.view{display:grid;gap:24px}
-.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--teal)}
-.lead{color:var(--muted);max-width:62ch;margin:0}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+main{padding-block:24px 72px}
+.view{display:grid;gap:22px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--pri)}
+.lead{color:var(--muted);max-width:64ch;margin:0;font-weight:600}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--teal);color:var(--teal-ink)}
+.between{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 22px;font-weight:800;cursor:pointer;text-decoration:none;background:var(--pri);color:var(--pri-ink);box-shadow:0 4px 0 rgba(0,0,0,.18);font-size:1rem}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .btn.alt{background:var(--sun-soft);color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--teal);padding:8px 6px}
+.btn.warn{background:var(--bad);color:#fff}
+.btn.ghost{background:transparent;color:var(--pri);box-shadow:none;padding:8px 6px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.88rem;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 
-/* Beranda */
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}
-.hero h1{font-size:clamp(1.9rem,4.4vw,2.9rem)}
-.hero h1 span{color:var(--teal)}
-.city{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,var(--teal-soft),var(--bg))}
-.city svg{width:100%;height:100%;display:block}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.how div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:4px}
-.how b{font-size:.95rem}
+/* beranda */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.1rem)}
+.hero h1 span{color:var(--pri)}
+.city{border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#9FD6FF,#DCF0FF)}
+:root[data-theme="dark"] .city{background:linear-gradient(180deg,#22336B,#18213F)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .city{background:linear-gradient(180deg,#22336B,#18213F)}}
+.city svg{display:block;width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps div{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:4px}
+.steps b{font-family:var(--fh);font-size:1.05rem}
+.steps span{color:var(--muted);font-size:.92rem}
 
-/* Peta misi */
-.map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.district{display:grid;gap:10px;padding:20px;border-radius:18px;background:var(--surface);border:2px solid var(--line);text-decoration:none;color:var(--ink);position:relative}
-.district .tag{font-size:.75rem;font-weight:700;color:#fff;padding:3px 10px;border-radius:999px;justify-self:start}
-.district.lock{opacity:.55;cursor:not-allowed}
-.district h3{font-size:1.15rem}
-.district p{margin:0;color:var(--muted);font-size:.93rem}
-.stars{color:var(--gold);letter-spacing:2px;font-size:1.1rem}
+/* peta */
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.district{display:grid;gap:8px;padding:20px;border-radius:22px;background:var(--surface);border:3px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);position:relative}
+.district:hover{transform:translateY(-2px)}
+.district.lock{opacity:.6;cursor:not-allowed}
+.district.lock:hover{transform:none}
+.district h3{font-size:1.35rem}
+.district p{margin:0;color:var(--muted);font-size:.95rem}
+.tag{font-size:.78rem;font-weight:800;color:#fff;padding:3px 12px;border-radius:999px;justify-self:start}
+.stars{color:var(--gold);letter-spacing:2px;font-size:1.25rem}
 .stars .off{color:var(--line)}
-.path{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}
+.dicon{position:absolute;right:16px;top:14px;width:56px;height:56px}
 
-/* Tantangan */
-.play{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+/* kartu materi */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mcard{display:grid;gap:8px;align-content:start;padding:18px;border-radius:18px;background:var(--surface);border:3px solid var(--line)}
+.mcard h3{font-size:1.15rem}
+.mcard ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-weight:600}
+.mcard .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:700}
+
+/* bermain */
+.play{display:grid;grid-template-columns:1fr 290px;gap:20px;align-items:start}
 .qcard{display:grid;gap:16px}
-.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--sun);transition:width .3s}
-.scene{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--bg);border:1px dashed var(--line)}
-.scene .ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:700;color:#fff}
-.q h2{font-size:1.2rem}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sun);transition:width .35s}
+.scene{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--bg);border:2px dashed var(--line)}
+.scene p{margin:0;font-weight:700;font-size:1.08rem}
+.scene .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;font-family:var(--fh);font-weight:700;font-size:1.3rem}
+.q h2{font-size:1.25rem}
 .opts{display:grid;gap:10px}
 .opts.two{grid-template-columns:1fr 1fr}
-.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
-.opt:hover{border-color:var(--teal)}
-.opt .k{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-weight:700;flex:none}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:14px;border:3px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;font-size:1rem}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt .k{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-weight:800;flex:none}
+.opt.big{justify-content:center;font-size:1.12rem;padding:20px;flex-direction:column;gap:6px}
+.opt.pos{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.opt.neg{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 .opt.right{border-color:var(--ok);background:var(--ok-bg)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.opt.big{justify-content:center;font-size:1.05rem;padding:18px}
-.fb{padding:14px 16px;border-radius:12px;font-weight:700}
+.opt.sel{border-color:var(--pri);background:var(--pri-soft)}
+.fb{padding:14px 16px;border-radius:14px;font-weight:800}
 .fb.ok{background:var(--ok-bg);color:var(--ok)}
 .fb.bad{background:var(--bad-bg);color:var(--bad)}
-.fb p{margin:4px 0 0;font-weight:500;color:var(--ink)}
+.fb p{margin:4px 0 0;font-weight:600;color:var(--ink)}
 .side{display:grid;gap:14px}
-.stat{display:flex;justify-content:space-between;font-weight:600}
+.stat{display:flex;justify-content:space-between;font-weight:700}
 .stat b{font-variant-numeric:tabular-nums}
 .robi{display:flex;gap:12px;align-items:flex-start}
 .robi svg{flex:none}
-.bubble{background:var(--teal-soft);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.bubble{background:var(--pri-soft);border-radius:14px;padding:10px 12px;font-size:.95rem}
+.speak{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 10px;cursor:pointer;font-weight:800;font-size:.85rem;display:inline-flex;gap:6px;align-items:center;flex:none}
+.qnav{display:flex;flex-wrap:wrap;gap:6px}
+.qnav button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-weight:800;cursor:pointer}
+.qnav button.done{background:var(--pri-soft);border-color:var(--pri)}
+.qnav button.cur{outline:3px solid var(--sun)}
 
-/* Hadiah */
-.reward{display:grid;justify-items:center;text-align:center;gap:14px;max-width:620px;margin:0 auto}
-.reward .bigstars{font-size:2.6rem;color:var(--gold);letter-spacing:6px}
-.reward .bigstars .off{color:var(--line)}
+/* hasil */
+.reward{display:grid;justify-items:center;text-align:center;gap:14px;max-width:680px;margin:0 auto}
+.bigstars{font-size:2.8rem;color:var(--gold);letter-spacing:6px}
+.bigstars .off{color:var(--line)}
+.score{font-family:var(--fh);font-size:3.4rem;font-weight:700;line-height:1}
+.pill{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:800}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;width:100%}
-.badge{display:grid;justify-items:center;gap:6px;padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:center;font-size:.85rem;font-weight:600}
+.badge{display:grid;justify-items:center;gap:6px;padding:14px 10px;border-radius:16px;border:2px solid var(--line);background:var(--surface);text-align:center;font-size:.9rem;font-weight:800}
 .badge.locked{opacity:.4;filter:grayscale(1)}
-.badge.new{border-color:var(--gold);box-shadow:0 0 0 3px var(--sun-soft)}
-.badge small{color:var(--muted);font-weight:500}
+.badge.new{border-color:var(--gold);box-shadow:0 0 0 4px var(--sun-soft)}
+.badge small{color:var(--muted);font-weight:600}
+.review{display:grid;gap:10px;width:100%;text-align:left}
+.review div{padding:12px 14px;border-radius:14px;border:2px solid var(--line)}
+.review .y{border-color:var(--ok)} .review .n{border-color:var(--bad)}
 
-/* Papan & profil */
+/* tabel */
 table.board{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.board th,.board td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.board th,.board td{padding:10px 12px;border-bottom:2px solid var(--line);text-align:left}
 .board th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.board tr.me td{background:var(--sun-soft);font-weight:700}
+.board tr.me td{background:var(--sun-soft)}
 .board td.n{text-align:right}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:80px}
-.bar i{display:block;height:100%;background:var(--teal)}
-.prof{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
-.avatars{display:flex;gap:10px;flex-wrap:wrap}
-.av{width:52px;height:52px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;background:none}
-.av[aria-pressed="true"]{border-color:var(--sun)}
-label.f{display:grid;gap:6px;font-weight:600;font-size:.92rem}
-input.t,select.t{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
-.note{font-size:.85rem;color:var(--muted)}
-.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}
-.foot .wrap{padding-block:16px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--pri)}
 
-@media (max-width:820px){
-  .hero,.play,.prof{grid-template-columns:1fr}
-  .map,.how{grid-template-columns:1fr}
-  .xp{margin-left:auto}
+/* form */
+.form{display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-weight:800;font-size:.95rem}
+input.t,select.t{padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-weight:700}
+.avatars{display:flex;gap:10px;flex-wrap:wrap}
+.av{width:58px;height:58px;border-radius:50%;border:4px solid transparent;cursor:pointer;padding:0;background:none}
+.av[aria-pressed="true"]{border-color:var(--sun)}
+.err{color:var(--bad);font-weight:800;font-size:.9rem}
+.msg{padding:12px 14px;border-radius:14px;background:var(--pri-soft);font-weight:700}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+.msg.bad{background:var(--bad-bg);color:var(--bad)}
+
+.foot{border-top:2px solid var(--line);color:var(--muted);font-size:.85rem}
+.foot .wrap{padding-block:16px;display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--muted)}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease-out}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+
+@media (max-width:860px){
+  .hero,.play,.grid2{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .map{grid-template-columns:1fr}
   .nav{margin-left:0;width:100%;order:3;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .opts.two{grid-template-columns:1fr}
+  .hud{margin-left:auto}
 }
+@media (max-width:480px){.opts.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.sync{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.foot,.btn{display:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#beranda" aria-label="Misi Warganet Bijak, ke beranda">
-    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 8v11c0 9-6 15-14 18C12 34 6 28 6 19V8z" fill="var(--teal)"/><path d="M13 20l5 5 9-10" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 8v11c0 9-6 15-14 18C12 34 6 28 6 19V8z" fill="var(--pri)"/><path d="M13 20l5 5 9-10" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Warganet Bijak</a>
   <nav class="nav" aria-label="Menu utama">
-    <a href="#beranda" data-r="beranda">Beranda</a><a href="#peta" data-r="peta">Peta Misi</a><a href="#papan" data-r="papan">Papan Tim</a><a href="#profil" data-r="profil">Profil</a><a href="#petunjuk" data-r="petunjuk">Petunjuk</a>
+    <a href="#beranda" data-r="beranda">Beranda</a><a href="#peta" data-r="peta">Peta Misi</a><a href="#baca" data-r="baca">Ruang Baca</a><a href="#papan" data-r="papan">Papan Tim</a><a href="#profil" data-r="profil">Profilku</a><a href="#petunjuk" data-r="petunjuk">Petunjuk</a>
   </nav>
-  <div class="xp"><span class="pill" id="xpPill">0 XP</span><span id="lvl" style="color:var(--muted);font-weight:600"></span></div>
+  <div class="hud">
+    <span class="chip" id="hudXp" title="XP kamu">⭐ 0 XP</span>
+    <span class="sync" id="hudSync"></span>
+    <button class="icon-btn" id="sndBtn" type="button" aria-label="Suara">🔊</button>
+  </div>
 </div></header>
 <main class="wrap" id="app" aria-live="polite"></main>
-<footer class="foot"><div class="wrap">Prototipe v0.1 · Misi Warganet Bijak dikembangkan oleh Andifa Fais Pratama (K3524006), PTIK FKIP UNS · Materi: Elemen 3 Dampak Sosial Informatika, buku Informatika +KA Kelas 6.</div></footer>
+<footer class="foot"><div class="wrap"><span>Misi Warganet Bijak v1.0 · dikembangkan oleh Andifa Fais Pratama (K3524006), PTIK FKIP UNS · Informatika Kelas VI · Dampak Sosial Internet</span><a href="#guru">Mode Guru</a></div></footer>
+<canvas id="confetti" hidden></canvas>
 
 <script>
-/* ===== Data misi ===== */
+
+const CONFIG={
+  SHEETS_URL:'https://script.google.com/macros/s/AKfycbz1xvlBJKmipN_fE8y-ov9mNfmITmwUvQGX0udDhnrQ5qImraNl6crOo46kpBysOU4GWg/exec',
+  KELAS:['VI A','VI B'],
+  JUMLAH_TIM:6,
+  PIN_GURU:'2026',
+  KKTP:75,
+  VERSI:'1.0'
+};
+
+/* ===== Konten ===== */
 const MISSIONS=[
- {id:'m1',name:'Distrik Dampak',sub:'3A · Dampak Sosial Internet',color:'var(--d1)',ic:'D',desc:'Pilah kebiasaan berinternet: termasuk dampak positif atau negatif?',type:'sort',
+ {id:'m1',name:'Distrik Dampak',tp:'TP 1 · Membedakan dampak positif dan negatif internet',color:'var(--d1)',ic:'D',type:'sort',take:8,
+  desc:'Pilah kebiasaan berinternet: termasuk dampak positif atau dampak negatif?',
+  cards:[
+   {t:'Apa itu internet?',p:['Jaringan yang menghubungkan jutaan komputer dan gawai di seluruh dunia.','Lewat internet kita bisa belajar, berkomunikasi, dan mencari informasi.']},
+   {t:'Dampak positif',p:['Memudahkan belajar dari video dan situs pengetahuan.','Mendekatkan keluarga yang jauh lewat panggilan video.','Mempercepat mendapat informasi.','Menyalurkan kreativitas dan karya.']},
+   {t:'Dampak negatif',p:['Kecanduan gawai dan gim.','Hoaks atau berita bohong.','Perundungan siber (mengejek di internet).','Penipuan dan pencurian data.']}],
   items:[
-   {s:'Rani menonton video tutorial untuk memahami materi yang belum ia mengerti.',a:0,why:'Internet membantu kita belajar dari mana saja. Ini dampak positif.'},
-   {s:'Bima bermain gim daring sampai larut malam sehingga mengantuk di kelas.',a:1,why:'Kecanduan gim mengganggu waktu tidur dan belajar. Ini dampak negatif.'},
+   {s:'Rani menonton video tutorial untuk memahami pecahan yang belum ia mengerti.',a:0,why:'Internet membantu kita belajar dari mana saja. Ini dampak positif.'},
    {s:'Sekar melakukan panggilan video dengan neneknya yang tinggal di luar kota.',a:0,why:'Internet mendekatkan keluarga yang berjauhan. Ini dampak positif.'},
+   {s:'Kelompok Dimas mencari informasi di situs resmi untuk bahan presentasi.',a:0,why:'Internet menyediakan banyak sumber belajar. Ini dampak positif.'},
+   {s:'Ibu membeli perlengkapan sekolah secara daring sehingga tidak perlu antre lama.',a:0,why:'Internet membuat pekerjaan lebih mudah dan cepat. Ini dampak positif.'},
+   {s:'Lala mengunggah gambar karyanya dan mendapat masukan yang membangun dari teman.',a:0,why:'Internet dapat menjadi tempat menyalurkan kreativitas. Ini dampak positif.'},
+   {s:'Saat sekolah libur karena banjir, guru membagikan materi lewat kelas daring.',a:0,why:'Belajar tetap bisa berjalan walau tidak bertatap muka. Ini dampak positif.'},
+   {s:'Bima bermain gim daring sampai larut malam sehingga mengantuk di kelas.',a:1,why:'Kecanduan gim mengganggu waktu tidur dan belajar. Ini dampak negatif.'},
    {s:'Tegar ikut membagikan berita heboh yang belum jelas kebenarannya.',a:1,why:'Menyebarkan hoaks bisa merugikan dan menakuti banyak orang. Ini dampak negatif.'},
-   {s:'Kelompok Dimas mencari informasi di internet untuk bahan presentasi.',a:0,why:'Internet menyediakan banyak sumber belajar untuk tugas. Ini dampak positif.'},
-   {s:'Clara diejek beramai-ramai oleh teman di grup obrolan kelas.',a:1,why:'Perundungan siber (cyberbullying) menyakiti perasaan orang lain. Ini dampak negatif.'},
-  ]},
- {id:'m2',name:'Benteng Data',sub:'3B · Aman Menggunakan Internet',color:'var(--d2)',ic:'B',desc:'Lindungi data pribadimu dari berbagai jebakan di internet.',type:'choice',
+   {s:'Clara diejek beramai-ramai oleh teman di grup obrolan kelas.',a:1,why:'Perundungan siber menyakiti perasaan orang lain. Ini dampak negatif.'},
+   {s:'Raka jarang bermain dan mengobrol dengan keluarga karena selalu memegang gawai.',a:1,why:'Terlalu lama memakai gawai membuat hubungan dengan keluarga renggang. Ini dampak negatif.'},
+   {s:'Akun Nadia diambil alih orang lain setelah ia mengeklik tautan yang aneh.',a:1,why:'Penipuan dan pencurian akun adalah bahaya di internet. Ini dampak negatif.'},
+   {s:'Bayu menyalin jawaban PR dari internet tanpa memahami isinya.',a:1,why:'Menyalin tanpa berpikir membuat kita tidak belajar. Ini dampak negatif.'}]},
+ {id:'m2',name:'Benteng Data',tp:'TP 2 · Menerapkan cara aman melindungi data pribadi',color:'var(--d2)',ic:'B',type:'choice',take:6,
+  desc:'Lindungi data pribadimu dari berbagai jebakan di internet.',
+  cards:[
+   {t:'Data pribadi itu rahasia',p:['Alamat rumah, nomor HP, tanggal lahir.','Kata sandi akun.','Foto kartu pelajar atau dokumen keluarga.','Yang boleh dibagikan: hal umum, misalnya hobi.']},
+   {t:'Kata sandi yang kuat',p:['Panjang, minimal 8 karakter.','Gabungan huruf besar, huruf kecil, angka, dan simbol.','Bukan nama atau tanggal lahir.','Hanya kamu dan orang tua yang tahu.']},
+   {t:'Waspada jebakan',p:['Hadiah gratis yang meminta data = penipuan (phishing).','Jangan menanggapi orang asing yang meminta foto atau data.','Selalu keluar (log out) di komputer bersama.','Ceritakan kepada orang tua atau guru.']}],
   items:[
-   {s:'Teman sekelas meminta kata sandi akun belajarmu karena ingin "meminjam sebentar".',o:['Memberikannya karena dia teman dekat','Menolak dengan sopan karena kata sandi itu rahasia','Menuliskannya di papan tulis supaya mudah diingat'],a:1,why:'Kata sandi hanya untukmu (dan orang tua). Teman dekat pun tidak perlu tahu.'},
-   {s:'Muncul pesan: "Selamat! Kamu menang HP baru. Klik tautan ini dan isi alamat rumahmu."',o:['Langsung klik supaya hadiahnya tidak hangus','Mengisi alamat, lalu menunggu hadiah datang','Menutup pesan, tidak mengeklik, dan memberi tahu orang tua atau guru'],a:2,why:'Itu ciri penipuan (phishing). Hadiah gratis yang meminta data pribadi adalah jebakan.'},
-   {s:'Orang yang tidak kamu kenal mengajak mengobrol, lalu meminta fotomu dan nama sekolahmu.',o:['Tidak membalas, memblokir, dan melapor ke orang dewasa','Mengirim foto asal bukan foto wajah','Membalas dan bertanya siapa dia sebenarnya'],a:0,why:'Jangan memberikan data pribadi kepada orang asing. Blokir dan ceritakan ke orang dewasa yang kamu percaya.'},
-   {s:'Kamu diminta membuat kata sandi baru. Mana yang paling kuat?',o:['12345678','namaku2014','Kucing!Biru7Lari'],a:2,why:'Kata sandi kuat itu panjang dan memadukan huruf besar, huruf kecil, angka, dan simbol, serta tidak memuat nama atau tanggal lahir.'},
-   {s:'Kamu selesai memakai komputer laboratorium yang juga dipakai kelas lain.',o:['Langsung pergi karena jam istirahat','Keluar (log out) dari semua akun sebelum pergi','Menyimpan kata sandi di peramban supaya besok cepat'],a:1,why:'Selalu log out di komputer bersama agar akunmu tidak dipakai orang lain.'},
-  ]},
- {id:'m3',name:'Alun-Alun Santun',sub:'3C · Etika Menggunakan Internet',color:'var(--d3)',ic:'E',desc:'Berkomunikasi dengan sopan dan bertanggung jawab di dunia maya.',type:'choice',
+   {s:'Teman sekelas meminta kata sandi akun belajarmu karena ingin "meminjam sebentar".',o:['Memberikannya karena dia teman dekat','Menolak dengan sopan karena kata sandi itu rahasia','Menuliskannya di papan tulis agar mudah diingat'],a:1,why:'Kata sandi hanya untukmu dan orang tua. Teman dekat pun tidak perlu tahu.'},
+   {s:'Ada pesan undian: "Kamu menang sepeda! Kirim nama lengkap, alamat, dan nama ibumu."',o:['Mengirim data agar sepeda segera dikirim','Tidak menanggapi dan memberi tahu orang tua','Meneruskan pesan ke teman agar ikut menang'],a:1,why:'Hadiah gratis yang meminta data pribadi adalah ciri penipuan.'},
+   {s:'Orang yang tidak kamu kenal di gim daring meminta fotomu dan nama sekolahmu.',o:['Tidak membalas, memblokir, dan melapor ke orang dewasa','Mengirim foto asal bukan foto wajah','Membalas dan bertanya siapa dia'],a:0,why:'Jangan beri data pribadi kepada orang asing. Blokir dan ceritakan kepada orang dewasa yang kamu percaya.'},
+   {s:'Kamu diminta membuat kata sandi baru. Mana yang paling kuat?',o:['abcdefg','rani2014','Pelangi#Tujuh9Warna'],a:2,why:'Kata sandi kuat itu panjang dan memadukan huruf besar, huruf kecil, angka, dan simbol, serta tidak memuat nama atau tahun lahir.'},
+   {s:'Kamu selesai memakai komputer laboratorium yang juga dipakai kelas lain.',o:['Langsung pergi karena sudah bel istirahat','Keluar (log out) dari semua akun sebelum pergi','Menyimpan kata sandi di peramban agar besok cepat'],a:1,why:'Selalu log out di komputer bersama agar akunmu tidak dipakai orang lain.'},
+   {s:'Kamu ingin mengunggah foto di depan rumah yang terlihat jelas nomor rumah dan nama jalannya.',o:['Mengunggahnya saja karena fotonya bagus','Tidak mengunggah atau menyamarkan alamatnya, lalu minta izin orang tua','Mengunggah dan menandai lokasi rumah'],a:1,why:'Alamat rumah adalah data pribadi. Jangan sampai orang asing tahu di mana kamu tinggal.'},
+   {s:'Sebuah aplikasi gim meminta izin membaca kontak dan lokasimu, padahal tidak perlu.',o:['Menyetujui semua agar gim cepat dimainkan','Bertanya kepada orang tua dan menolak izin yang tidak perlu','Memberikan nomor HP orang tua'],a:1,why:'Berikan izin seperlunya saja. Data kontak dan lokasi harus dijaga.'},
+   {s:'Ada pesan dari "admin gim": "Akunmu akan dihapus jika tidak mengirim kata sandi sekarang!"',o:['Segera mengirim kata sandi','Mengabaikan dan melaporkan pesan itu, lalu memberi tahu orang tua','Mengganti kata sandi lalu mengirim yang baru'],a:1,why:'Admin asli tidak pernah meminta kata sandi. Pesan yang menakut-nakuti adalah jebakan.'},
+   {s:'Kamu baru sadar lupa keluar (log out) dari akun belajarmu di HP teman.',o:['Membiarkan saja, nanti juga keluar sendiri','Segera meminta bantuan orang tua untuk keluar dan mengganti kata sandi','Meminta teman memakai akunmu sekalian'],a:1,why:'Akun yang masih terbuka bisa disalahgunakan. Keluar dan ganti kata sandi dengan bantuan orang tua.'},
+   {s:'Teman baru di media sosial menanyakan tanggal lahir dan nama sekolahmu "untuk kenalan".',o:['Menjawab semuanya agar akrab','Menjawab dengan hal umum saja, misalnya hobi, dan tidak memberi data pribadi','Mengirim foto kartu pelajar'],a:1,why:'Tanggal lahir dan nama sekolah termasuk data pribadi. Ceritakan hal umum saja.'}]},
+ {id:'m3',name:'Alun-Alun Santun',tp:'TP 3 · Menunjukkan sikap santun dan bertanggung jawab di internet',color:'var(--d3)',ic:'S',type:'choice',take:6,
+  desc:'Berkomunikasi dengan sopan dan bertanggung jawab di dunia maya.',
+  cards:[
+   {t:'Ada perasaan di balik layar',p:['Gunakan salam dan bahasa yang sopan.','Jangan menulis dengan huruf kapital semua karena terkesan marah.','Jika tidak bisa berkata baik, lebih baik diam.']},
+   {t:'Saring sebelum sharing',p:['Periksa kebenaran berita dari sumber resmi.','Tanyakan kepada guru atau orang tua.','Jangan meneruskan pesan yang belum jelas.']},
+   {t:'Hargai dan lindungi',p:['Cantumkan sumber saat memakai karya orang lain.','Minta izin sebelum mengunggah foto teman.','Tolak perundungan siber: bela teman dan lapor.']}],
   items:[
-   {s:'Temanmu mengunggah foto yang menurutmu kurang bagus. Kamu ingin berkomentar.',o:['Menulis komentar lucu yang mengejek','Menulis komentar yang sopan atau tidak berkomentar','Menyimpan fotonya lalu menyebarkannya di grup lain'],a:1,why:'Ingat ada perasaan di balik setiap layar. Jika tidak bisa berkata baik, lebih baik diam.'},
-   {s:'Kamu menerima pesan berantai: "Besok sekolah libur!" tanpa sumber yang jelas.',o:['Langsung meneruskan ke semua grup','Mengecek kebenarannya ke guru atau pengumuman resmi sekolah dulu','Menambahkan cerita supaya lebih seru'],a:1,why:'Saring sebelum sharing. Pastikan kebenaran informasi dari sumber resmi.'},
-   {s:'Kamu memakai gambar dari internet untuk PPT presentasi kelompok.',o:['Menulis sumber gambar di slide','Mengaku gambar itu buatan sendiri','Menghapus tanda air (watermark) pada gambar'],a:0,why:'Menghargai karya orang lain dengan mencantumkan sumber adalah bagian dari etika digital.'},
-   {s:'Di grup kelas, seorang teman diejek beramai-ramai.',o:['Ikut tertawa supaya tidak dianggap aneh','Diam saja dan keluar dari grup','Tidak ikut mengejek, menghibur teman itu, dan melapor ke guru'],a:2,why:'Jadilah teman yang membela. Perundungan perlu dilaporkan ke orang dewasa.'},
-   {s:'Kamu ingin bertanya tugas kepada guru melalui pesan singkat.',o:['Mengirim "PR apa?" pukul 22.00','Mengirim pesan dengan salam, bahasa sopan, dan di jam yang wajar','Mengirim stiker berkali-kali sampai dibalas'],a:1,why:'Gunakan salam, bahasa yang sopan, dan waktu yang pantas saat berkirim pesan.'},
-  ]},
+   {s:'Teman mengunggah video ia bernyanyi, tetapi suaranya kurang merdu.',o:['Menulis komentar mengejek agar lucu','Memberi semangat dengan sopan atau tidak berkomentar','Menyebarkan videonya ke grup lain untuk ditertawakan'],a:1,why:'Ada perasaan di balik setiap layar. Beri semangat atau lebih baik diam.'},
+   {s:'Di grup ada pesan "Ada penculik di dekat sekolah!" tanpa sumber yang jelas.',o:['Langsung meneruskan ke semua grup','Bertanya kepada guru atau orang tua dan tidak meneruskannya dulu','Menambahkan cerita agar lebih seram'],a:1,why:'Saring sebelum sharing. Pastikan kebenarannya dari sumber resmi.'},
+   {s:'Kamu memakai tulisan dari sebuah situs untuk tugas presentasi.',o:['Menuliskan sumbernya di slide','Mengaku tulisan itu buatan sendiri','Mengubah sedikit kata-katanya agar tidak ketahuan'],a:0,why:'Mencantumkan sumber adalah cara menghargai karya orang lain.'},
+   {s:'Seorang teman dikeluarkan dari grup lalu diejek beramai-ramai.',o:['Ikut mengejek supaya dianggap seru','Tidak ikut mengejek, menghibur teman itu, dan melapor ke guru','Diam saja lalu keluar dari grup'],a:1,why:'Jadilah teman yang membela. Perundungan perlu dilaporkan ke orang dewasa.'},
+   {s:'Kamu ingin bertanya tentang tugas kepada guru melalui pesan singkat.',o:['Mengirim "PR apa?" pukul 22.00','Mengirim pesan dengan salam, bahasa sopan, dan di jam yang wajar','Mengirim stiker berkali-kali sampai dibalas'],a:1,why:'Gunakan salam, bahasa yang sopan, dan waktu yang pantas saat berkirim pesan.'},
+   {s:'Kamu sedang kesal pada teman dan ingin menulis status marah tentang dia.',o:['Menulis status marah dan menyebut namanya','Menenangkan diri dulu, lalu membicarakannya langsung dengan baik','Meminta teman lain ikut menyindirnya'],a:1,why:'Tulisan di internet sulit dihapus. Selesaikan masalah dengan berbicara baik-baik.'},
+   {s:'Kamu menang saat bermain gim daring melawan teman.',o:['Mengejek lawan yang kalah','Mengucapkan "Permainan yang bagus!" kepada lawan','Keluar tanpa berkata apa-apa sambil pamer'],a:1,why:'Bersikap sportif dan menghargai orang lain, baik saat menang maupun kalah.'},
+   {s:'Kamu ingin mengunggah foto lucu teman yang sedang tertidur di kelas.',o:['Mengunggahnya karena lucu','Tidak mengunggah tanpa izin teman tersebut','Mengunggah dengan menambahkan tulisan ejekan'],a:1,why:'Minta izin sebelum mengunggah foto orang lain. Bisa jadi ia malu.'},
+   {s:'Ada akun palsu yang memakai nama temanmu untuk menyebarkan ejekan.',o:['Ikut berkomentar di akun itu','Melaporkan akun tersebut dan memberi tahu guru atau orang tua','Membagikan akun itu agar banyak yang tahu'],a:1,why:'Laporkan akun palsu dan ceritakan kepada orang dewasa. Jangan ikut menyebarkan.'},
+   {s:'Temanmu berbeda pendapat di grup kelas. Kamu ingin membalas.',o:['Membalas "KAMU SALAH!!!" dengan huruf kapital','Membalas dengan sopan: "Menurutku berbeda, karena…"','Mengirim stiker mengejek'],a:1,why:'Huruf kapital semua terkesan marah. Sampaikan pendapat dengan santun.'}]}
 ];
+const QUIZ={id:'kuis',name:'Kuis Akhir: Balai Kota',color:'var(--d4)',
+ items:[
+  {s:'Contoh dampak positif internet adalah …',o:['bermain gim sampai larut malam','melakukan panggilan video dengan keluarga di luar kota','menyebarkan berita yang belum jelas','mengejek teman di grup obrolan'],a:1,tp:1},
+  {s:'Berikut yang termasuk dampak negatif internet adalah …',o:['belajar dari video tutorial','mencari bahan presentasi','perundungan siber di grup obrolan','membaca berita dari situs resmi'],a:2,tp:1},
+  {s:'Dika menonton video lucu sampai lupa mengerjakan PR. Situasi ini termasuk …',o:['dampak positif karena menghibur','dampak negatif karena mengganggu kewajiban','bukan dampak internet','cara aman berinternet'],a:1,tp:1},
+  {s:'Data berikut yang boleh dibagikan di internet adalah …',o:['alamat rumah','kata sandi akun','hobi menggambar','foto kartu pelajar'],a:2,tp:2},
+  {s:'Kata sandi yang paling kuat adalah …',o:['123456','dika2014','sekolahku','Bola!Hijau8Lari'],a:3,tp:2},
+  {s:'Muncul pesan "Kamu menang hadiah! Klik tautan dan isi alamatmu." Tindakan yang tepat adalah …',o:['mengeklik tautan agar hadiah tidak hilang','mengisi alamat dengan lengkap','menutup pesan dan memberi tahu orang tua atau guru','meneruskan pesan ke teman'],a:2,tp:2},
+  {s:'Komentar yang paling santun untuk gambar buatan temanmu adalah …',o:['"Jelek banget!"','"Bagus! Warnanya cerah, terus berlatih ya."','"Pasti nyontek."','mengejek di grup lain'],a:1,tp:3},
+  {s:'Kamu menerima pesan berantai "Besok sekolah libur!" tanpa sumber. Langkah terbaik adalah …',o:['langsung meneruskan ke semua grup','mengecek ke guru atau pengumuman resmi sekolah','menambah cerita agar lebih meyakinkan','menghapus semua grup'],a:1,tp:3},
+  {s:'Saat teman diejek beramai-ramai di grup kelas, sikap yang tepat adalah …',o:['ikut tertawa','menyebarkan tangkapan layarnya','tidak ikut mengejek, menghibur teman, dan melapor ke guru','keluar grup tanpa berbuat apa-apa'],a:2,tp:3},
+  {s:'Saat memakai gambar dari internet untuk PowerPoint, yang harus dilakukan adalah …',o:['mencantumkan sumber gambar','mengaku gambar buatan sendiri','menghapus tanda air','mengubah warna agar tidak ketahuan'],a:0,tp:3}]};
 const BADGES=[
  {id:'b1',name:'Pengamat Dampak',how:'Selesaikan Distrik Dampak',c:'var(--d1)',g:'D'},
  {id:'b2',name:'Penjaga Data',how:'Selesaikan Benteng Data',c:'var(--d2)',g:'B'},
- {id:'b3',name:'Teman Santun',how:'Selesaikan Alun-Alun Santun',c:'var(--d3)',g:'E'},
+ {id:'b3',name:'Teman Santun',how:'Selesaikan Alun-Alun Santun',c:'var(--d3)',g:'S'},
  {id:'b4',name:'Tanpa Cela',how:'Semua benar di satu misi',c:'var(--gold)',g:'★'},
- {id:'b5',name:'Pantang Menyerah',how:'Coba lagi setelah jawaban salah',c:'var(--sun)',g:'↻'},
- {id:'b6',name:'Warganet Bijak',how:'Dapatkan 3 bintang di semua misi',c:'var(--teal)',g:'W'},
-];
-const LEVELS=[[0,'Warganet Pemula'],[80,'Warganet Cerdas'],[160,'Warganet Bijak']];
-const TEAMS=['Kelompok 1','Kelompok 2','Kelompok 3','Kelompok 4','Kelompok 5','Kelompok 6'];
-const SAMPLE_TEAM_XP=[420,380,455,300,395,360]; // contoh data kelas
-const AV=['#3D7DD8','#0B7A75','#D9632B','#8E5CC9'];
+ {id:'b5',name:'Pantang Menyerah',how:'Coba lagi setelah salah',c:'var(--sun)',g:'↻'},
+ {id:'b6',name:'Rajin Membaca',how:'Buka Ruang Baca',c:'#3BA55C',g:'📖'},
+ {id:'b7',name:'Lulus Kuis',how:'Nilai kuis akhir ≥ 75',c:'var(--d4)',g:'✓'},
+ {id:'b8',name:'Warganet Bijak',how:'3 bintang semua misi',c:'var(--pri)',g:'W'}];
+const LEVELS=[[0,'Warganet Pemula'],[90,'Warganet Cerdas'],[180,'Warganet Bijak'],[260,'Duta Warganet Bijak']];
+const AVC=['#2F80ED','#11998E','#E5672F','#8E44C9','#E0457B','#2D9CDB'];
 
-/* ===== State (per perangkat) ===== */
-const KEY='warganet.v1';
-let S={nick:'',av:0,team:0,xp:0,best:{},badges:[]};
-try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hud()}
-const level=()=>LEVELS.filter(l=>S.xp>=l[0]).pop();
-function hud(){document.getElementById('xpPill').textContent=S.xp+' XP';document.getElementById('lvl').textContent=level()[1]}
-const stars=(pct)=>pct>=100?3:pct>=80?2:pct>=60?1:0;
-const unlocked=(i)=>i===0||(S.best[MISSIONS[i-1].id]||0)>=60;
-function starHTML(n){return [0,1,2].map(i=>`<span class="${i<n?'':'off'}">★</span>`).join('')}
-function badgeSVG(b,size=46){return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="${b.c}"/><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="24" y="30" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="17" fill="#fff">${b.g}</text></svg>`}
-function robi(size=56){return `<svg width="${size}" height="${size}" viewBox="0 0 56 56" aria-hidden="true"><line x1="28" y1="4" x2="28" y2="12" stroke="var(--ink)" stroke-width="2.5"/><circle cx="28" cy="4" r="3" fill="var(--sun)"/><rect x="8" y="12" width="40" height="32" rx="10" fill="var(--teal)"/><rect x="14" y="19" width="28" height="15" rx="6" fill="#fff"/><circle cx="22" cy="26.5" r="3" fill="var(--ink)"/><circle cx="34" cy="26.5" r="3" fill="var(--ink)"/><path d="M22 39c4 3 8 3 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="18" y="44" width="20" height="8" rx="3" fill="var(--sun)"/></svg>`}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* ===== Penyimpanan aman ===== */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const GURU=Object.assign({url:'',kelas:null,board:true,pin:null,sound:true},LS.get('wb.guru',{}));
+const sheetsUrl=()=> (GURU.url||CONFIG.SHEETS_URL||'').trim();
+const kelasList=()=> (GURU.kelas&&GURU.kelas.length?GURU.kelas:CONFIG.KELAS);
+const pinGuru=()=> GURU.pin||CONFIG.PIN_GURU;
+let DEV=LS.get('wb.dev',null);if(!DEV){DEV='PC-'+Math.random().toString(36).slice(2,7).toUpperCase();LS.set('wb.dev',DEV)}
+let PLAYERS=LS.get('wb.players',{});   // id -> profil & kemajuan
+let CUR=LS.get('wb.cur',null);
+let QUEUE=LS.get('wb.queue',[]);
+let LOG=LS.get('wb.log',[]);
+const me=()=>CUR&&PLAYERS[CUR]?PLAYERS[CUR]:null;
+function saveAll(){LS.set('wb.players',PLAYERS);LS.set('wb.cur',CUR);LS.set('wb.queue',QUEUE);LS.set('wb.log',LOG);hud()}
+function saveGuru(){LS.set('wb.guru',GURU)}
+const level=(xp)=>LEVELS.filter(l=>xp>=l[0]).pop();
+const stars=(p)=>p>=100?3:p>=80?2:p>=60?1:0;
+const unlocked=(i)=>{const P=me();if(!P)return false;return i===0||(P.best[MISSIONS[i-1].id]||0)>=60};
+const quizOpen=()=>{const P=me();return !!P&&MISSIONS.every(m=>(P.best[m.id]||0)>=60)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const starHTML=n=>[0,1,2].map(i=>`<span class="${i<n?'':'off'}">★</span>`).join('');
+
+/* ===== Suara & bacakan ===== */
+let AC=null;
+function tone(seq){if(!GURU.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9})}catch(e){}}
+const sfx={ok:()=>tone([[660,.12],[880,.18]]),bad:()=>tone([[300,.2],[220,.25]]),win:()=>tone([[523,.12],[659,.12],[784,.12],[1047,.3]]),click:()=>tone([[520,.06]])};
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const speakBtn=(t)=>canSpeak?`<button class="speak" type="button" data-say="${esc(t)}" aria-label="Bacakan">🔈 Bacakan</button>`:'';
+function bindSpeak(){app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))}
+
+/* ===== Gambar ===== */
+function robi(size=56,cls=''){return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 56 56" aria-hidden="true"><line x1="28" y1="4" x2="28" y2="12" stroke="var(--ink)" stroke-width="2.5"/><circle cx="28" cy="4" r="3.5" fill="var(--sun)"/><rect x="8" y="12" width="40" height="32" rx="11" fill="var(--pri)"/><rect x="14" y="19" width="28" height="15" rx="7" fill="#fff"/><circle cx="22" cy="26.5" r="3.2" fill="#1B2445"/><circle cx="34" cy="26.5" r="3.2" fill="#1B2445"/><path d="M22 39c4 3 8 3 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="18" y="44" width="20" height="8" rx="3" fill="var(--sun)"/></svg>`}
+function avatar(k,size=46){const c=AVC[k%AVC.length];return `<svg viewBox="0 0 52 52" width="${size}" height="${size}" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="${c}"/><circle cx="26" cy="21" r="9" fill="#FFE0C2"/><path d="M17 19q2-11 9-11t9 11q-4-5-9-5t-9 5z" fill="#3a2a20"/><circle cx="22.5" cy="21.5" r="1.4" fill="#1B2445"/><circle cx="29.5" cy="21.5" r="1.4" fill="#1B2445"/><path d="M23 25q3 2.4 6 0" stroke="#1B2445" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M11 45c3-9 9-12 15-12s12 3 15 12" fill="#fff"/></svg>`}
+function badgeSVG(b,size=48){return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${b.c}"/><circle cx="24" cy="24" r="17" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="24" y="30.5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#fff">${b.g}</text></svg>`}
+function distIcon(id){const m={m1:`<rect x="8" y="14" width="40" height="40" rx="8" fill="var(--d1)"/><rect x="15" y="22" width="9" height="9" rx="2" fill="#fff"/><rect x="32" y="22" width="9" height="9" rx="2" fill="#fff"/><rect x="15" y="37" width="9" height="9" rx="2" fill="#fff"/><rect x="32" y="37" width="9" height="9" rx="2" fill="#fff"/>`,
+ m2:`<path d="M28 6l20 8v14c0 13-9 21-20 26C17 49 8 41 8 28V14z" fill="var(--d2)"/><rect x="20" y="27" width="16" height="13" rx="3" fill="#fff"/><path d="M23 27v-4a5 5 0 0 1 10 0v4" stroke="#fff" stroke-width="3" fill="none"/>`,
+ m3:`<path d="M8 12h40a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H24l-10 8v-8H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="var(--d3)"/><circle cx="18" cy="28" r="3" fill="#fff"/><circle cx="28" cy="28" r="3" fill="#fff"/><circle cx="38" cy="28" r="3" fill="#fff"/>`,
+ kuis:`<path d="M28 6l22 12H6z" fill="var(--d4)"/><rect x="10" y="20" width="36" height="26" fill="var(--d4)" opacity=".8"/><rect x="15" y="24" width="5" height="18" fill="#fff"/><rect x="25.5" y="24" width="5" height="18" fill="#fff"/><rect x="36" y="24" width="5" height="18" fill="#fff"/><rect x="6" y="46" width="44" height="6" rx="2" fill="var(--d4)"/>`};
+ return `<svg class="dicon" viewBox="0 0 56 56" aria-hidden="true">${m[id]}</svg>`}
+function citySVG(){return `<svg viewBox="0 0 400 290" role="img" aria-label="Ilustrasi Kota Digital dengan empat bangunan misi">
+ <circle cx="340" cy="52" r="24" fill="#FFD34D"/>
+ <g fill="#fff" opacity=".9"><circle cx="70" cy="50" r="16"/><circle cx="90" cy="44" r="20"/><circle cx="112" cy="52" r="14"/><rect x="60" y="50" width="62" height="16" rx="8"/></g>
+ <path d="M0 220 Q110 190 200 214 T400 204 V290 H0Z" fill="#5BD877"/><path d="M0 240 Q120 214 210 236 T400 226 V290 H0Z" fill="#3DBE5C"/>
+ <path d="M30 262 C110 226 170 270 220 242 S330 222 372 250" stroke="#FFB020" stroke-width="6" fill="none" stroke-dasharray="2 13" stroke-linecap="round"/>
+ <g><rect x="28" y="112" width="70" height="112" rx="9" fill="#2F80ED"/><g fill="#fff" opacity=".9"><rect x="40" y="126" width="15" height="15" rx="3"/><rect x="71" y="126" width="15" height="15" rx="3"/><rect x="40" y="152" width="15" height="15" rx="3"/><rect x="71" y="152" width="15" height="15" rx="3"/></g><text x="63" y="208" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#fff">DAMPAK</text></g>
+ <g><path d="M118 224V104l34-24 34 24v120z" fill="#11998E"/><path d="M152 114l17 7v13c0 12-8 19-17 23-9-4-17-11-17-23v-13z" fill="#fff"/><rect x="145" y="128" width="14" height="11" rx="2" fill="#11998E"/><text x="152" y="208" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#fff">DATA</text></g>
+ <g><rect x="206" y="132" width="76" height="92" rx="9" fill="#E5672F"/><rect x="218" y="144" width="52" height="30" rx="9" fill="#fff"/><circle cx="232" cy="159" r="3.4" fill="#E5672F"/><circle cx="244" cy="159" r="3.4" fill="#E5672F"/><circle cx="256" cy="159" r="3.4" fill="#E5672F"/><text x="244" y="208" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#fff">SANTUN</text></g>
+ <g><path d="M300 120l44-22 44 22z" fill="#8E44C9"/><rect x="304" y="120" width="80" height="104" fill="#A866DB"/><g fill="#fff"><rect x="314" y="132" width="9" height="48"/><rect x="340" y="132" width="9" height="48"/><rect x="366" y="132" width="9" height="48"/></g><text x="344" y="208" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#fff">KUIS</text></g>
+ <g transform="translate(176 226) scale(.9)">${'<line x1="28" y1="4" x2="28" y2="12" stroke="#1B2445" stroke-width="2.5"/><circle cx="28" cy="4" r="3.5" fill="#FFB020"/><rect x="8" y="12" width="40" height="32" rx="11" fill="#2463C9"/><rect x="14" y="19" width="28" height="15" rx="7" fill="#fff"/><circle cx="22" cy="26.5" r="3.2" fill="#1B2445"/><circle cx="34" cy="26.5" r="3.2" fill="#1B2445"/>'}</g>
+</svg>`}
+
+/* ===== Pengiriman ke Google Sheets (dengan antrean offline) ===== */
+let sending=false;
+function record(aktivitas,data){
+  const P=me();if(!P)return;
+  const r=Object.assign({ts:new Date().toISOString(),kelas:P.kelas,absen:P.absen,nama:P.nick,tim:'Tim '+P.team,aktivitas,perangkat:DEV,total_xp:P.xp},data);
+  LOG.push(r);if(LOG.length>2000)LOG=LOG.slice(-2000);
+  QUEUE.push(r);saveAll();flush();
+}
+async function flush(){
+  const url=sheetsUrl();
+  if(!url||sending||!QUEUE.length){hud();return}
+  if(navigator.onLine===false){hud();return}
+  sending=true;hud();
+  try{
+    while(QUEUE.length){
+      const batch=QUEUE.slice(0,20);
+      await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'save',rows:batch})});
+      QUEUE.splice(0,batch.length);saveAll();
+    }
+  }catch(e){/* tetap di antrean, dicoba lagi nanti */}
+  sending=false;hud();
+}
+window.addEventListener('online',flush);
+setInterval(flush,30000);
+
+function hud(){
+  const P=me();
+  document.getElementById('hudXp').textContent='⭐ '+(P?P.xp:0)+' XP';
+  const s=document.getElementById('hudSync');
+  if(!sheetsUrl())s.textContent='';
+  else if(sending){s.textContent='⇅';s.title='Mengirim nilai…'}
+  else if(QUEUE.length){s.textContent='⏳ '+QUEUE.length;s.title=QUEUE.length+' nilai menunggu internet, akan dikirim otomatis'}
+  else{s.textContent='☁✓';s.title='Semua nilai sudah terkirim ke guru'}
+  document.getElementById('sndBtn').textContent=GURU.sound?'🔊':'🔈';
+  document.getElementById('sndBtn').setAttribute('aria-label',GURU.sound?'Matikan suara':'Nyalakan suara');
+}
+document.getElementById('sndBtn').onclick=()=>{GURU.sound=!GURU.sound;saveGuru();hud();sfx.click()};
+
+/* ===== Konfeti ===== */
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.getElementById('confetti');c.hidden=false;const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#2F80ED','#11998E','#E5672F','#8E44C9','#FFB020','#E0457B'];
+  const ps=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*3,w:6+Math.random()*6,r:Math.random()*6,dr:(Math.random()-.5)*.2,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.r+=p.dr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);x.restore()});if(++f<170)requestAnimationFrame(tick);else{x.clearRect(0,0,c.width,c.height);c.hidden=true}})();
+}
 
 /* ===== Router ===== */
 const app=document.getElementById('app');
-const views={beranda,peta,main:play,hasil:null,papan,profil,petunjuk};
+const NEEDS_LOGIN=['peta','misi','kuis','papan','profil'];
+const views={beranda,masuk,peta,misi:playMission,kuis:playQuiz,baca,papan,profil,petunjuk,guru};
 function route(){
+  if(canSpeak)try{speechSynthesis.cancel()}catch(e){}
   let r=(location.hash||'#beranda').slice(1);let arg=null;
-  if(/^m[1-3]$/.test(r)){arg=r;r='main'}
+  if(/^m[1-3]$/.test(r)){arg=r;r='misi'}
   if(!views[r])r='beranda';
-  const navKey=r==='main'?'peta':r;
+  if(NEEDS_LOGIN.includes(r)&&!me()){sessionStorage.setItem('wb.next',location.hash||'#peta');r='masuk'}
+  const navKey=r==='misi'||r==='kuis'?'peta':r;
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.r===navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   app.innerHTML='';views[r](arg);window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+const go=h=>{if(location.hash===h)route();else location.hash=h};
 
-function citySVG(){
-  return `<svg viewBox="0 0 400 300" role="img" aria-label="Ilustrasi Kota Digital dengan tiga distrik misi">
-   <rect width="400" height="300" fill="none"/>
-   <path d="M0 230 Q100 200 200 225 T400 215 V300 H0Z" fill="var(--teal-soft)"/>
-   <path d="M40 250 C120 210 160 260 210 230 S320 200 360 235" stroke="var(--sun)" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>
-   <g><rect x="40" y="120" width="70" height="110" rx="8" fill="var(--d1)"/><rect x="52" y="135" width="14" height="14" rx="3" fill="#fff" opacity=".8"/><rect x="82" y="135" width="14" height="14" rx="3" fill="#fff" opacity=".8"/><rect x="52" y="160" width="14" height="14" rx="3" fill="#fff" opacity=".8"/><rect x="82" y="160" width="14" height="14" rx="3" fill="#fff" opacity=".8"/><text x="75" y="215" text-anchor="middle" font-family="Poppins" font-size="12" font-weight="700" fill="#fff">3A</text></g>
-   <g><path d="M165 230 V110 L200 85 L235 110 V230Z" fill="var(--d2)"/><path d="M200 120 l18 7 v14c0 12-8 20-18 24c-10-4-18-12-18-24v-14z" fill="#fff"/><path d="M192 140l6 6 11-12" stroke="var(--d2)" stroke-width="3" fill="none" stroke-linecap="round"/><text x="200" y="215" text-anchor="middle" font-family="Poppins" font-size="12" font-weight="700" fill="#fff">3B</text></g>
-   <g><rect x="290" y="140" width="76" height="90" rx="8" fill="var(--d3)"/><rect x="302" y="152" width="52" height="30" rx="8" fill="#fff"/><circle cx="316" cy="167" r="3" fill="var(--d3)"/><circle cx="328" cy="167" r="3" fill="var(--d3)"/><circle cx="340" cy="167" r="3" fill="var(--d3)"/><text x="328" y="215" text-anchor="middle" font-family="Poppins" font-size="12" font-weight="700" fill="#fff">3C</text></g>
-   <g transform="translate(250 30)">${'<circle cx="20" cy="20" r="18" fill="var(--sun)" opacity=".9"/>'}</g>
-  </svg>`;
-}
-
+/* ===== Halaman ===== */
 function beranda(){
+  const P=me();
   app.innerHTML=`<section class="view">
    <div class="hero"><div style="display:grid;gap:16px">
-     <span class="eyebrow">Informatika Kelas 6 · Elemen 3</span>
-     <h1>Jelajahi Kota Digital, jadilah <span>Warganet Bijak</span></h1>
-     <p class="lead">Selesaikan tiga misi tentang dampak internet, cara aman berinternet, dan etika di dunia maya. Kumpulkan XP, raih bintang dan lencana, lalu sumbangkan poinmu untuk tim kelompokmu.</p>
-     <div class="row"><a class="btn" href="#peta">Mulai Misi</a><a class="btn alt" href="#profil">${S.nick?'Profil '+esc(S.nick):'Buat Profil'}</a></div>
+     <span class="eyebrow">Informatika Kelas VI · Dampak Sosial Internet</span>
+     <h1>Jelajahi Kota Digital, jadilah <span>Warganet Bijak!</span></h1>
+     <p class="lead">Selesaikan tiga misi tentang dampak internet, cara aman melindungi data pribadi, dan sikap santun di dunia maya. Kumpulkan XP, bintang, dan lencana, lalu taklukkan Kuis Akhir di Balai Kota.</p>
+     <div class="row">${P?`<a class="btn" href="#peta">Lanjutkan, ${esc(P.nick)}! →</a><button class="btn alt" id="sw">Bukan kamu? Ganti pemain</button>`:`<a class="btn" href="#masuk">Mulai Bermain</a><a class="btn alt" href="#petunjuk">Cara Bermain</a>`}</div>
    </div><div class="city">${citySVG()}</div></div>
-   <div class="how"><div><b>1 · Pilih misi</b><span>Mulai dari Distrik Dampak. Misi berikutnya terbuka jika skormu minimal 60.</span></div>
-     <div><b>2 · Hadapi situasi</b><span>Baca situasi yang sering terjadi di internet, lalu pilih tindakan yang tepat.</span></div>
-     <div><b>3 · Raih hadiah</b><span>Jawaban benar memberi XP. Belajar dari penjelasan Robi, lalu coba lagi untuk bintang penuh.</span></div></div>
-   <div class="panel robi">${robi(60)}<div style="display:grid;gap:6px"><b>Halo, aku Robi!</b><span>Setelah menyelesaikan misi, kamu bisa: (1) membedakan dampak positif dan negatif internet, (2) memilih cara aman melindungi data pribadi, dan (3) menunjukkan sikap santun saat berinternet.</span></div></div>
+   <div class="steps">
+     <div><b>1 · Masuk</b><span>Pilih kelas, nomor absen, nama panggilan, dan timmu.</span></div>
+     <div><b>2 · Baca kartu</b><span>Pelajari kartu pengetahuan sebelum misi dimulai.</span></div>
+     <div><b>3 · Selesaikan misi</b><span>Skor 60 membuka misi berikutnya, skor 100 = 3 bintang.</span></div>
+     <div><b>4 · Kuis akhir</b><span>Raih nilai minimal ${CONFIG.KKTP} untuk lencana Lulus Kuis.</span></div></div>
+   <div class="panel robi">${robi(62,'bob')}<div style="display:grid;gap:6px"><b style="font-family:var(--fh);font-size:1.2rem">Halo, aku Robi!</b><span>Setelah bermain, kamu bisa (1) membedakan dampak positif dan negatif internet, (2) melindungi data pribadimu, dan (3) bersikap santun serta bertanggung jawab di internet.</span></div></div>
   </section>`;
+  const sw=document.getElementById('sw');if(sw)sw.onclick=()=>{CUR=null;saveAll();go('#masuk')};
+}
+
+function masuk(){
+  let av=0;
+  app.innerHTML=`<section class="view" style="max-width:640px;margin:0 auto;width:100%">
+   <div style="display:grid;gap:8px"><span class="eyebrow">Masuk</span><h1>Siapa yang bermain?</h1><p class="lead">Data ini dipakai gurumu untuk melihat hasil belajar. Cukup nama panggilan, jangan nama lengkap. Itu juga cara aman berinternet!</p></div>
+   <form class="panel form" id="lf" autocomplete="off" novalidate>
+     <div class="grid2"><label class="f">Kelas<select class="t" id="kl">${kelasList().map(k=>`<option>${esc(k)}</option>`).join('')}</select></label>
+     <label class="f">Nomor absen<input class="t" id="ab" type="number" min="1" max="60" inputmode="numeric" placeholder="Contoh: 7"></label></div>
+     <label class="f">Nama panggilan<input class="t" id="nk" maxlength="16" placeholder="Contoh: Bintang"></label>
+     <label class="f">Tim (baris tempat duduk)<select class="t" id="tm">${Array.from({length:CONFIG.JUMLAH_TIM},(_,k)=>`<option value="${k+1}">Tim ${k+1}</option>`).join('')}</select></label>
+     <div class="f">Pilih avatar<div class="avatars">${AVC.map((c,k)=>`<button type="button" class="av" data-k="${k}" aria-pressed="${k===0}" aria-label="Avatar ${k+1}">${avatar(k,50)}</button>`).join('')}</div></div>
+     <span class="err" id="er" role="alert"></span>
+     <button class="btn" type="submit">Masuk ke Kota Digital →</button>
+   </form>
+   ${Object.keys(PLAYERS).length?`<div class="panel" style="display:grid;gap:10px"><b>Pernah bermain di komputer ini?</b><div class="row">${Object.entries(PLAYERS).slice(-8).map(([id,p])=>`<button class="btn alt" data-id="${esc(id)}">${avatar(p.av,26)} ${esc(p.nick)} · ${esc(p.kelas)}/${p.absen}</button>`).join('')}</div></div>`:''}
+  </section>`;
+  app.querySelectorAll('.av').forEach(b=>b.onclick=()=>{av=+b.dataset.k;app.querySelectorAll('.av').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx.click()});
+  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{CUR=b.dataset.id;saveAll();next()});
+  document.getElementById('lf').onsubmit=e=>{
+    e.preventDefault();
+    const kelas=document.getElementById('kl').value,absen=parseInt(document.getElementById('ab').value,10),nick=document.getElementById('nk').value.trim().replace(/\s+/g,' ').slice(0,16),team=+document.getElementById('tm').value;
+    const er=document.getElementById('er');
+    if(!absen||absen<1||absen>60){er.textContent='Isi nomor absen dengan angka 1–60.';return}
+    if(nick.length<2){er.textContent='Isi nama panggilan minimal 2 huruf.';return}
+    const id=kelas+'|'+absen;
+    const old=PLAYERS[id];
+    PLAYERS[id]=Object.assign({kelas,absen,nick,team,av,xp:0,best:{},badges:[],tries:{},read:false},old||{},{nick,team,av});
+    CUR=id;saveAll();sfx.win();next();
+  };
+  function next(){const n=sessionStorage.getItem('wb.next');sessionStorage.removeItem('wb.next');go(n&&n!=='#masuk'?n:'#peta')}
 }
 
 function peta(){
-  app.innerHTML=`<section class="view"><div style="display:grid;gap:8px"><span class="eyebrow">Peta Misi</span><h1>Kota Digital</h1><p class="lead">Selesaikan misi secara berurutan. Raih minimal 60 poin untuk membuka distrik berikutnya, dan 100 poin untuk tiga bintang.</p></div>
-   <div class="map">${MISSIONS.map((m,i)=>{const b=S.best[m.id]||0,ok=unlocked(i);return ok
-     ?`<a class="district" href="#${m.id}" style="border-color:${m.color}"><span class="tag" style="background:${m.color}">Misi ${i+1} · ${m.sub.split(' · ')[0]}</span><h3>${m.name}</h3><p>${m.desc}</p><div class="stars" aria-label="${stars(b)} dari 3 bintang">${starHTML(stars(b))}</div><span class="path">${b?'Skor terbaik: '+b:'Belum dimainkan'} · ${m.items.length} tantangan</span></a>`
-     :`<div class="district lock" aria-disabled="true"><span class="tag" style="background:var(--muted)">Misi ${i+1} · Terkunci</span><h3>${m.name}</h3><p>${m.desc}</p><span class="path">Raih skor ≥ 60 di misi sebelumnya</span></div>`}).join('')}</div>
-   <div class="panel row" style="justify-content:space-between"><span><b>Level kamu:</b> ${level()[1]} · ${S.xp} XP · ${S.badges.length}/${BADGES.length} lencana</span><a class="btn alt" href="#profil">Lihat lencana</a></div></section>`;
+  const P=me();
+  const card=(m,i)=>{const b=P.best[m.id]||0,ok=unlocked(i);return ok
+   ?`<a class="district" href="#${m.id}" style="border-color:${m.color}">${distIcon(m.id)}<span class="tag" style="background:${m.color}">Misi ${i+1}</span><h3>${m.name}</h3><p>${m.desc}</p><div class="stars" aria-label="${stars(b)} dari 3 bintang">${starHTML(stars(b))}</div><span class="note">${b?'Skor terbaik: '+b:'Belum dimainkan'} · ${m.take} tantangan acak</span></a>`
+   :`<div class="district lock" aria-disabled="true">${distIcon(m.id)}<span class="tag" style="background:var(--muted)">Misi ${i+1} · Terkunci 🔒</span><h3>${m.name}</h3><p>${m.desc}</p><span class="note">Raih skor ≥ 60 di misi sebelumnya untuk membuka.</span></div>`};
+  const qb=P.best.kuis;
+  app.innerHTML=`<section class="view">
+   <div class="row between"><div style="display:grid;gap:6px"><span class="eyebrow">Peta Misi</span><h1>Kota Digital</h1></div>
+   <div class="panel row" style="padding:12px 16px">${avatar(P.av,40)}<span><b>${esc(P.nick)}</b> · ${esc(P.kelas)} / ${P.absen} · Tim ${P.team}<br><span class="note">${level(P.xp)[1]} · ${P.badges.length}/${BADGES.length} lencana</span></span></div></div>
+   <div class="map">${MISSIONS.map(card).join('')}
+    ${quizOpen()?`<a class="district" href="#kuis" style="border-color:var(--d4)">${distIcon('kuis')}<span class="tag" style="background:var(--d4)">Kuis Akhir</span><h3>Balai Kota</h3><p>10 soal untuk menguji semua yang sudah kamu pelajari. Nilai minimal ${CONFIG.KKTP}.</p><span class="note">${qb!==undefined?'Nilai terbaik: '+qb+(qb>=CONFIG.KKTP?' · Tuntas ✓':' · Ayo coba lagi'):'Belum dikerjakan'}</span></a>`
+    :`<div class="district lock">${distIcon('kuis')}<span class="tag" style="background:var(--muted)">Kuis Akhir · Terkunci 🔒</span><h3>Balai Kota</h3><p>Selesaikan ketiga misi (skor ≥ 60) untuk membuka kuis akhir.</p></div>`}</div>
+   <div class="panel row between"><span>Butuh bantuan? Baca lagi materinya di Ruang Baca.</span><a class="btn alt" href="#baca">📖 Ruang Baca</a></div>
+  </section>`;
 }
 
-function play(id){
-  const mi=MISSIONS.findIndex(m=>m.id===id);const m=MISSIONS[mi];
-  if(!m||!unlocked(mi)){location.hash='#peta';return}
-  let i=0,score=0,xpGain=0,combo=0,tries=0,retried=false,firstTryAll=true;
-  const per=100/m.items.length;
+function cardsHTML(m){return `<div class="cards">${m.cards.map((c,k)=>`<div class="mcard" style="border-color:${m.color}"><span class="num" style="background:${m.color}">${k+1}</span><h3>${c.t}</h3><ul>${c.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`}
+
+function playMission(id){
+  const mi=MISSIONS.findIndex(m=>m.id===id);const m=MISSIONS[mi];const P=me();
+  if(!m||!unlocked(mi)){go('#peta');return}
+  // Kartu pengetahuan
+  const intro=()=>{app.innerHTML=`<section class="view"><div class="row between"><a class="btn ghost" href="#peta">← Peta Misi</a><span class="eyebrow" style="color:${m.color}">${m.tp}</span></div>
+    <div style="display:grid;gap:8px"><h1>${m.name}: Kartu Pengetahuan</h1><p class="lead">Baca ketiga kartu ini dulu. Isinya akan membantumu menyelesaikan misi.</p></div>
+    ${cardsHTML(m)}
+    <div class="panel robi">${robi(52,'bob')}<div style="display:grid;gap:8px;flex:1"><div class="bubble">${esc(m.desc)} Kamu akan mendapat ${m.take} tantangan acak. Siap?</div><div class="row">${speakBtn(m.cards.map(c=>c.t+'. '+c.p.join('. ')).join('. '))}<button class="btn" id="go">Aku siap! Mulai misi →</button></div></div></div></section>`;
+    bindSpeak();document.getElementById('go').onclick=()=>{sfx.click();start()}};
+  let items,i,score,xpGain,combo,tries,retried,firstTryAll,correct,t0;
+  const start=()=>{items=shuffle(m.items).slice(0,m.take).map(it=>{if(m.type==='sort')return it;const idx=shuffle([0,1,2]);return Object.assign({},it,{o:idx.map(k=>it.o[k]),a:idx.indexOf(it.a)})});
+    i=0;score=0;xpGain=0;combo=0;retried=false;firstTryAll=true;correct=0;t0=Date.now();render()};
+  const per=()=>100/items.length;
   function render(){
-    const it=m.items[i];tries=0;
-    app.innerHTML=`<section class="view"><div class="row" style="justify-content:space-between"><a class="btn ghost" href="#peta">← Peta Misi</a><span class="eyebrow" style="color:${m.color}">${m.name} · ${m.sub}</span></div>
-     <div class="play"><div class="panel qcard">
-       <div class="row" style="justify-content:space-between"><b>Tantangan ${i+1} dari ${m.items.length}</b><span class="note">Kombo ${combo}×</span></div>
-       <div class="meter" aria-hidden="true"><i style="width:${i/m.items.length*100}%"></i></div>
-       <div class="scene"><span class="ic" style="background:${m.color}">${m.ic}</span><p style="margin:0;font-weight:500">${esc(it.s)}</p></div>
-       <div class="q"><h2>${m.type==='sort'?'Termasuk dampak apa?':'Apa yang sebaiknya kamu lakukan?'}</h2></div>
-       <div class="opts ${m.type==='sort'?'two':''}">${(m.type==='sort'?['Dampak positif','Dampak negatif']:it.o).map((o,k)=>`<button class="opt ${m.type==='sort'?'big':''}" data-k="${k}">${m.type==='sort'?'':`<span class="k">${'ABC'[k]}</span>`}<span>${esc(o)}</span></button>`).join('')}</div>
+    const it=items[i];tries=0;
+    app.innerHTML=`<section class="view"><div class="row between"><a class="btn ghost" href="#peta">← Peta Misi</a><span class="eyebrow" style="color:${m.color}">${m.name}</span></div>
+     <div class="play"><div class="panel qcard pop">
+       <div class="row between"><b>Tantangan ${i+1} dari ${items.length}</b><span class="note">Kombo ${combo}×</span></div>
+       <div class="meter" aria-hidden="true"><i style="width:${i/items.length*100}%;background:${m.color}"></i></div>
+       <div class="scene"><span class="ic" style="background:${m.color}">${m.ic}</span><div style="display:grid;gap:8px"><p>${esc(it.s)}</p><div>${speakBtn(it.s+(m.type==='sort'?' Termasuk dampak positif atau dampak negatif?':' Pilihan: '+it.o.map((o,k)=>'ABC'[k]+'. '+o).join('. ')))}</div></div></div>
+       <div class="q"><h2>${m.type==='sort'?'Termasuk dampak apa?':'Apa yang sebaiknya dilakukan?'}</h2></div>
+       <div class="opts ${m.type==='sort'?'two':''}">${m.type==='sort'
+         ?`<button class="opt big pos" data-k="0"><span style="font-size:1.8rem">👍</span><span>Dampak positif</span></button><button class="opt big neg" data-k="1"><span style="font-size:1.8rem">⚠️</span><span>Dampak negatif</span></button>`
+         :it.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'ABC'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
        <div id="fb" role="status"></div></div>
-      <aside class="side"><div class="panel" style="display:grid;gap:8px"><div class="stat"><span>Poin misi</span><b id="sc">${Math.round(score)}</b></div><div class="stat"><span>XP didapat</span><b id="xg">+${xpGain}</b></div><div class="stat"><span>Total XP</span><b>${S.xp}</b></div></div>
-      <div class="panel robi">${robi(44)}<div class="bubble" id="tip">Baca situasinya pelan-pelan. Bayangkan kamu sendiri yang mengalaminya.</div></div></aside></div></section>`;
+      <aside class="side"><div class="panel" style="display:grid;gap:8px"><div class="stat"><span>Poin misi</span><b id="sc">${Math.round(score)}</b></div><div class="stat"><span>XP didapat</span><b id="xg">+${xpGain}</b></div><div class="stat"><span>Total XP</span><b>${P.xp}</b></div></div>
+      <div class="panel robi">${robi(44)}<div class="bubble" id="tip">${m.type==='sort'?'Apakah kebiasaan ini membantu atau merugikan?':'Bayangkan kamu sendiri yang mengalaminya. Apa yang paling aman dan baik?'}</div></div></aside></div></section>`;
+    bindSpeak();
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
   }
+  function nextBtn(){return `<div class="row" style="margin-top:12px"><button class="btn" id="nx">${i===items.length-1?'Lihat hasil misi':'Lanjut →'}</button></div>`}
+  function bindNext(){const n=document.getElementById('nx');n.onclick=()=>{i++;if(i<items.length)render();else finish()};n.focus()}
   function answer(k,btn){
-    const it=m.items[i];if(btn.disabled)return;tries++;
+    const it=items[i];if(btn.disabled)return;tries++;
     const ok=k===it.a;const fb=document.getElementById('fb');
     if(ok){
-      const pts=tries===1?per:per/2;score+=pts;
-      let gain=tries===1?10:5;combo=tries===1?combo+1:0;if(combo>0&&combo%3===0)gain+=5;
-      xpGain+=gain;
-      btn.classList.add('right');app.querySelectorAll('.opt').forEach(b=>b.disabled=true);
-      fb.innerHTML=`<div class="fb ok">✓ Tepat! +${gain} XP${combo>0&&combo%3===0?' (bonus kombo)':''}<p>${esc(it.why)}</p></div><div class="row" style="margin-top:12px"><button class="btn" id="nx">${i===m.items.length-1?'Lihat hasil misi':'Lanjut →'}</button></div>`;
+      correct++;const pts=tries===1?per():per()/2;score+=pts;
+      let gain=tries===1?10:5;combo=tries===1?combo+1:0;if(combo>0&&combo%3===0)gain+=5;xpGain+=gain;
+      btn.classList.add('right');app.querySelectorAll('.opt').forEach(b=>b.disabled=true);sfx.ok();
+      fb.innerHTML=`<div class="fb ok pop">✓ Tepat! +${gain} XP${combo>0&&combo%3===0?' (bonus kombo 3×)':''}<p>${esc(it.why)}</p></div>${nextBtn()}`;
       document.getElementById('tip').textContent=tries===1?'Keren! Pertahankan kombomu.':'Bagus, kamu belajar dari kesalahan.';
-      document.getElementById('sc').textContent=Math.round(score);document.getElementById('xg').textContent='+'+xpGain;
-      document.getElementById('nx').onclick=()=>{i++;if(i<m.items.length)render();else finish()};document.getElementById('nx').focus();
+      document.getElementById('sc').textContent=Math.round(score);document.getElementById('xg').textContent='+'+xpGain;bindNext();
     }else{
-      firstTryAll=false;combo=0;btn.classList.add('wrong');btn.disabled=true;
+      firstTryAll=false;combo=0;btn.classList.add('wrong');btn.disabled=true;sfx.bad();
       if(m.type==='sort'||tries>=2){
         app.querySelectorAll('.opt').forEach(b=>b.disabled=true);app.querySelector(`.opt[data-k="${it.a}"]`).classList.add('right');
-        fb.innerHTML=`<div class="fb bad">✗ Belum tepat.<p>${esc(it.why)}</p></div><div class="row" style="margin-top:12px"><button class="btn" id="nx">${i===m.items.length-1?'Lihat hasil misi':'Lanjut →'}</button></div>`;
-        document.getElementById('nx').onclick=()=>{i++;if(i<m.items.length)render();else finish()};
+        fb.innerHTML=`<div class="fb bad pop">✗ Belum tepat.<p>${esc(it.why)}</p></div>${nextBtn()}`;bindNext();
       }else{
         retried=true;
-        fb.innerHTML=`<div class="fb bad">✗ Coba pikirkan lagi.<p>Pilihan itu bisa membuat kamu atau orang lain dirugikan. Kamu masih punya satu kesempatan.</p></div>`;
+        fb.innerHTML=`<div class="fb bad pop">✗ Coba pikirkan lagi.<p>Pilihan itu bisa merugikan kamu atau orang lain. Kamu masih punya satu kesempatan.</p></div>`;
         document.getElementById('tip').textContent='Tanya dirimu: apakah tindakan ini aman dan tidak menyakiti siapa pun?';
       }
     }
   }
   function finish(){
-    const pct=Math.round(score);const st=stars(pct);const prev=S.best[m.id]||0;
-    S.best[m.id]=Math.max(prev,pct);S.xp+=xpGain;
-    const newB=[];const give=id=>{if(!S.badges.includes(id)){S.badges.push(id);newB.push(id)}};
-    if(pct>=60)give(['b1','b2','b3'][mi]);if(pct===100&&firstTryAll)give('b4');if(retried)give('b5');
-    if(MISSIONS.every(x=>(S.best[x.id]||0)>=100))give('b6');
-    save();
-    const next=MISSIONS[mi+1];
-    app.innerHTML=`<section class="view"><div class="panel reward"><span class="eyebrow" style="color:${m.color}">${m.name} selesai</span>
+    const pct=Math.round(score);const st=stars(pct);const prev=P.best[m.id]||0;
+    P.best[m.id]=Math.max(prev,pct);P.xp+=xpGain;P.tries[m.id]=(P.tries[m.id]||0)+1;
+    const newB=give(P,[pct>=60&&['b1','b2','b3'][mi],pct===100&&firstTryAll&&'b4',retried&&'b5',MISSIONS.every(x=>(P.best[x.id]||0)>=100)&&'b8']);
+    saveAll();
+    record(`Misi ${mi+1} - ${m.name}`,{skor:pct,bintang:st,xp_didapat:xpGain,benar:correct,jumlah:items.length,status:pct>=60?'Selesai':'Belum',percobaan:P.tries[m.id],durasi_detik:Math.round((Date.now()-t0)/1000)});
+    if(pct>=80){sfx.win();confetti()}
+    const nx=MISSIONS[mi+1];
+    app.innerHTML=`<section class="view"><div class="panel reward pop"><span class="eyebrow" style="color:${m.color}">${m.name} selesai</span>
       <div class="bigstars" aria-label="${st} dari 3 bintang">${starHTML(st)}</div>
       <h1>${pct>=80?'Hebat!':pct>=60?'Bagus!':'Ayo coba lagi!'} Skormu ${pct}</h1>
-      <p class="lead">Kamu mendapat <b>+${xpGain} XP</b>. Total XP: ${S.xp} · Level: ${level()[1]}.${pct<60?' Raih minimal 60 untuk membuka misi berikutnya.':''}</p>
+      <p class="lead">Benar ${correct} dari ${items.length} · <b>+${xpGain} XP</b> · Total ${P.xp} XP · ${level(P.xp)[1]}.${pct<60?' Raih minimal 60 untuk membuka misi berikutnya.':''}</p>
       ${newB.length?`<b>Lencana baru!</b><div class="badges">${newB.map(id=>{const b=BADGES.find(x=>x.id===id);return `<div class="badge new">${badgeSVG(b)}${b.name}<small>${b.how}</small></div>`}).join('')}</div>`:''}
-      <div class="row" style="justify-content:center"><a class="btn alt" href="#${m.id}" id="again">Main lagi</a>${next&&pct>=60?`<a class="btn" href="#${next.id}">Misi berikutnya →</a>`:`<a class="btn" href="#peta">Ke Peta Misi</a>`}<a class="btn ghost" href="#papan">Lihat Papan Tim</a></div></div></section>`;
-    document.getElementById('again').onclick=e=>{e.preventDefault();play(m.id)};
+      <div class="row" style="justify-content:center"><button class="btn alt" id="again">Main lagi</button>${nx&&pct>=60?`<a class="btn" href="#${nx.id}">Misi berikutnya →</a>`:(!nx&&quizOpen()?`<a class="btn" href="#kuis">Ke Kuis Akhir →</a>`:`<a class="btn" href="#peta">Ke Peta Misi</a>`)}</div></div></section>`;
+    document.getElementById('again').onclick=()=>{sfx.click();start()};
   }
-  render();
+  intro();
 }
 
-function papan(){
-  const rows=TEAMS.map((t,k)=>({t,xp:SAMPLE_TEAM_XP[k]+(k===S.team?S.xp:0),me:k===S.team})).sort((a,b)=>b.xp-a.xp);
-  const max=Math.max(...rows.map(r=>r.xp));
-  app.innerHTML=`<section class="view"><div style="display:grid;gap:8px"><span class="eyebrow">Papan Tim Kelas</span><h1>Kerja sama tim lebih penting</h1><p class="lead">Papan ini menjumlahkan XP per kelompok presentasi, bukan peringkat perorangan. Setiap anggota menyumbang poin untuk timnya.</p></div>
-   <div class="panel" style="overflow-x:auto"><table class="board"><thead><tr><th>#</th><th>Tim</th><th>Total XP</th><th style="width:40%">Kemajuan</th></tr></thead><tbody>
-   ${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${r.t}${r.me?' (timmu)':''}</td><td class="n">${r.xp}</td><td><div class="bar"><i style="width:${Math.round(r.xp/max*100)}%"></i></div></td></tr>`).join('')}
-   </tbody></table><p class="note" style="margin:10px 0 0">Contoh data untuk prototipe. Pada versi lengkap, guru dapat menyembunyikan papan ini dan hanya menampilkan rekor pribadi.</p></div>
-   <div class="panel row" style="justify-content:space-between"><span><b>Rekor pribadimu:</b> ${S.xp} XP · ${MISSIONS.map(m=>m.name+' '+(S.best[m.id]||0)).join(' · ')}</span><a class="btn alt" href="#profil">Ganti tim</a></div></section>`;
+function give(P,ids){const nb=[];ids.filter(Boolean).forEach(id=>{if(!P.badges.includes(id)){P.badges.push(id);nb.push(id)}});return nb}
+
+function playQuiz(){
+  const P=me();if(!quizOpen()){go('#peta');return}
+  let qs,ans,i,t0;
+  const intro=()=>{app.innerHTML=`<section class="view" style="max-width:720px;margin:0 auto;width:100%"><a class="btn ghost" href="#peta">← Peta Misi</a>
+    <div class="panel reward">${distIcon('kuis').replace('class="dicon"','width="80" height="80"')}<span class="eyebrow" style="color:var(--d4)">Kuis Akhir</span><h1>Balai Kota</h1>
+    <p class="lead">Ada 10 soal pilihan ganda tentang dampak internet, keamanan data pribadi, dan etika berinternet. Pilih satu jawaban paling tepat. Kamu bisa kembali ke soal sebelumnya sebelum mengumpulkan. Nilai minimal <b>${CONFIG.KKTP}</b>.</p>
+    <p class="note">Kerjakan sendiri dan jujur ya! Nilaimu akan dikirim ke gurumu.</p>
+    <button class="btn" id="go">Mulai Kuis →</button></div></section>`;document.getElementById('go').onclick=()=>{sfx.click();start()}};
+  const start=()=>{qs=shuffle(QUIZ.items).map(q=>{const idx=shuffle([0,1,2,3]);return Object.assign({},q,{o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)})});ans=Array(qs.length).fill(null);i=0;t0=Date.now();render()};
+  function render(){
+    const q=qs[i];const done=ans.filter(a=>a!==null).length;
+    app.innerHTML=`<section class="view" style="max-width:760px;margin:0 auto;width:100%"><div class="row between"><span class="eyebrow" style="color:var(--d4)">Kuis Akhir</span><span class="note">Terjawab ${done}/${qs.length}</span></div>
+     <div class="panel qcard pop">
+      <div class="meter"><i style="width:${done/qs.length*100}%;background:var(--d4)"></i></div>
+      <div class="row between"><b>Soal ${i+1} dari ${qs.length}</b>${speakBtn(q.s+' Pilihan: '+q.o.map((o,k)=>'ABCD'[k]+'. '+o).join('. '))}</div>
+      <h2>${esc(q.s)}</h2>
+      <div class="opts">${q.o.map((o,k)=>`<button class="opt ${ans[i]===k?'sel':''}" data-k="${k}" aria-pressed="${ans[i]===k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="row between"><button class="btn alt" id="pv" ${i===0?'disabled':''}>← Sebelumnya</button>${i<qs.length-1?`<button class="btn" id="nx">Berikutnya →</button>`:`<button class="btn" id="sb">Kumpulkan</button>`}</div>
+      <div class="qnav" aria-label="Lompat ke soal">${qs.map((_,k)=>`<button data-j="${k}" class="${ans[k]!==null?'done':''} ${k===i?'cur':''}" aria-label="Soal ${k+1}">${k+1}</button>`).join('')}</div>
+      <div id="warn" role="alert"></div>
+     </div></section>`;
+    bindSpeak();
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;sfx.click();render()});
+    app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{i=+b.dataset.j;render()});
+    document.getElementById('pv').onclick=()=>{i--;render()};
+    const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{i++;render()};
+    const sb=document.getElementById('sb');if(sb)sb.onclick=submit;
+  }
+  function submit(){
+    const empty=ans.map((a,k)=>a===null?k+1:null).filter(Boolean);
+    if(empty.length&&!submit.confirm){submit.confirm=true;document.getElementById('warn').innerHTML=`<div class="msg bad">Soal nomor ${empty.join(', ')} belum dijawab. Tekan <b>Kumpulkan</b> sekali lagi jika tetap ingin mengumpulkan.</div>`;return}
+    submit.confirm=false;
+    const benar=qs.filter((q,k)=>ans[k]===q.a).length;const nilai=benar*10;const tuntas=nilai>=CONFIG.KKTP;
+    const xpG=Math.round(nilai/2);
+    P.best.kuis=Math.max(P.best.kuis??0,nilai);P.xp+=xpG;P.tries.kuis=(P.tries.kuis||0)+1;
+    const newB=give(P,[tuntas&&'b7']);saveAll();
+    const perTP=[1,2,3].map(t=>{const s=qs.map((q,k)=>[q,k]).filter(([q])=>q.tp===t);return [t,s.filter(([q,k])=>ans[k]===q.a).length,s.length]});
+    record('Kuis Akhir',{skor:nilai,bintang:'',xp_didapat:xpG,benar,jumlah:qs.length,status:tuntas?'Tuntas':'Belum tuntas (remedial)',percobaan:P.tries.kuis,durasi_detik:Math.round((Date.now()-t0)/1000),
+      tp1:perTP[0][1]+'/'+perTP[0][2],tp2:perTP[1][1]+'/'+perTP[1][2],tp3:perTP[2][1]+'/'+perTP[2][2]});
+    if(tuntas){sfx.win();confetti()}else sfx.bad();
+    app.innerHTML=`<section class="view" style="max-width:760px;margin:0 auto;width:100%"><div class="panel reward pop">
+      <span class="eyebrow" style="color:var(--d4)">Hasil Kuis Akhir</span>
+      <div class="score">${nilai}</div>
+      <span class="pill ${tuntas?'ok':'bad'}">${tuntas?'Tuntas ✓':'Belum tuntas'}</span>
+      <p class="lead">Benar ${benar} dari ${qs.length} soal · +${xpG} XP. ${tuntas?'Selamat, kamu sudah menjadi Warganet Bijak!':'Jangan sedih! Baca lagi Ruang Baca, lalu coba kuis sekali lagi.'}</p>
+      <table class="board" style="max-width:420px"><thead><tr><th>Tujuan pembelajaran</th><th class="n">Benar</th></tr></thead><tbody>
+       <tr><td>TP 1 · Dampak internet</td><td class="n">${perTP[0][1]}/${perTP[0][2]}</td></tr><tr><td>TP 2 · Data pribadi</td><td class="n">${perTP[1][1]}/${perTP[1][2]}</td></tr><tr><td>TP 3 · Etika berinternet</td><td class="n">${perTP[2][1]}/${perTP[2][2]}</td></tr></tbody></table>
+      ${newB.length?`<div class="badges">${newB.map(id=>{const b=BADGES.find(x=>x.id===id);return `<div class="badge new">${badgeSVG(b)}${b.name}<small>${b.how}</small></div>`}).join('')}</div>`:''}
+      <details style="width:100%;text-align:left"><summary class="btn alt" style="display:inline-flex">Lihat pembahasan</summary>
+       <div class="review" style="margin-top:12px">${qs.map((q,k)=>`<div class="${ans[k]===q.a?'y':'n'}"><b>${k+1}. ${esc(q.s)}</b><br>Jawabanmu: ${ans[k]===null?'(kosong)':esc(q.o[ans[k]])} ${ans[k]===q.a?'✓':'✗'}${ans[k]===q.a?'':`<br>Jawaban benar: <b>${esc(q.o[q.a])}</b>`}</div>`).join('')}</div></details>
+      <div class="row" style="justify-content:center"><a class="btn alt" href="#baca">📖 Ruang Baca</a><button class="btn alt" id="again">Kerjakan lagi</button><a class="btn" href="#papan">Lihat Papan Tim</a></div>
+    </div></section>`;
+    document.getElementById('again').onclick=()=>{sfx.click();intro()};
+  }
+  intro();
+}
+
+function baca(){
+  const P=me();
+  if(P){const nb=give(P,['b6']);if(nb.length)saveAll()}
+  app.innerHTML=`<section class="view"><div style="display:grid;gap:8px"><span class="eyebrow">Ruang Baca</span><h1>Kartu Pengetahuan</h1><p class="lead">Semua materi Misi Warganet Bijak. Baca kapan saja, terutama sebelum mengerjakan Kuis Akhir.</p></div>
+   ${MISSIONS.map(m=>`<div style="display:grid;gap:10px"><div class="row between"><h2 style="color:${m.color}">${m.name}</h2>${speakBtn(m.cards.map(c=>c.t+'. '+c.p.join('. ')).join('. '))}</div><span class="note">${m.tp}</span>${cardsHTML(m)}</div>`).join('')}
+   <div class="panel robi">${robi(48)}<div class="bubble">Ingat semboyan Warganet Bijak: <b>aman</b> melindungi data, <b>santun</b> berkomunikasi, dan <b>bijak</b> memakai waktu di internet.</div></div>
+  </section>`;bindSpeak();
+}
+
+async function papan(){
+  const P=me();
+  if(!GURU.board){app.innerHTML=`<section class="view"><div class="panel">Papan Tim sedang disembunyikan oleh guru. Rekor pribadimu: <b>${P.xp} XP</b>.</div></section>`;return}
+  const T=CONFIG.JUMLAH_TIM;
+  const local=()=>{const t=Array.from({length:T},(_,k)=>({tim:'Tim '+(k+1),xp:0,anggota:0}));Object.values(PLAYERS).filter(p=>p.kelas===P.kelas).forEach(p=>{const x=t[p.team-1];if(x){x.xp+=p.xp;x.anggota++}});return t};
+  const draw=(rows,src)=>{rows=rows.slice().sort((a,b)=>b.xp-a.xp);const max=Math.max(1,...rows.map(r=>r.xp));
+    app.innerHTML=`<section class="view"><div style="display:grid;gap:8px"><span class="eyebrow">Papan Tim · Kelas ${esc(P.kelas)}</span><h1>Kerja sama tim lebih penting!</h1><p class="lead">Papan ini menjumlahkan XP semua anggota setiap tim, bukan peringkat perorangan. Setiap anggota menyumbang poin untuk timnya.</p></div>
+     <div class="panel" style="overflow-x:auto"><table class="board"><thead><tr><th>#</th><th>Tim</th><th>Anggota</th><th class="n">Total XP</th><th style="width:38%">Kemajuan</th></tr></thead><tbody>
+     ${rows.map((r,k)=>`<tr class="${r.tim==='Tim '+P.team?'me':''}"><td>${k===0&&r.xp>0?'🏆':k+1}</td><td>${esc(r.tim)}${r.tim==='Tim '+P.team?' (timmu)':''}</td><td>${r.anggota}</td><td class="n">${r.xp}</td><td><div class="bar"><i style="width:${Math.round(r.xp/max*100)}%"></i></div></td></tr>`).join('')}
+     </tbody></table><p class="note" style="margin:10px 0 0">${src}</p></div>
+     <div class="panel row between"><span><b>Rekor pribadimu:</b> ${P.xp} XP · ${MISSIONS.map(m=>m.name+' '+(P.best[m.id]||0)).join(' · ')}${P.best.kuis!==undefined?' · Kuis '+P.best.kuis:''}</span><button class="btn alt" id="rf">↻ Muat ulang</button></div></section>`;
+    document.getElementById('rf').onclick=()=>papan()};
+  draw(local(),sheetsUrl()?'Memuat data seluruh kelas…':'Data dari komputer ini saja.');
+  const url=sheetsUrl();if(!url)return;
+  try{
+    const r=await fetch(url+(url.includes('?')?'&':'?')+'action=board&kelas='+encodeURIComponent(P.kelas)+'&t='+Date.now());
+    const j=await r.json();
+    if(j&&j.ok&&Array.isArray(j.teams)){
+      const rows=Array.from({length:T},(_,k)=>{const f=j.teams.find(x=>x.tim==='Tim '+(k+1));return f||{tim:'Tim '+(k+1),xp:0,anggota:0}});
+      if(location.hash==='#papan')draw(rows,'Data seluruh kelas dari Google Sheets guru · diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'.');
+    }
+  }catch(e){if(location.hash==='#papan')draw(local(),'Tidak dapat terhubung ke server. Menampilkan data dari komputer ini saja.')}
 }
 
 function profil(){
-  let confirmReset=false;
-  function render(){
-    const nextL=LEVELS.find(l=>l[0]>S.xp);
-    app.innerHTML=`<section class="view"><div style="display:grid;gap:8px"><span class="eyebrow">Profil</span><h1>${S.nick?esc(S.nick):'Warganet Baru'}</h1></div>
-     <div class="prof"><form class="panel" id="pf" style="display:grid;gap:14px" autocomplete="off">
-       <label class="f" for="nk">Nama panggilan<input class="t" id="nk" maxlength="16" value="${esc(S.nick)}" placeholder="Contoh: Bintang"></label>
-       <span class="note">Gunakan nama panggilan saja, bukan nama lengkap. Itu juga cara aman berinternet!</span>
-       <div class="f">Avatar<div class="avatars">${AV.map((c,k)=>`<button type="button" class="av" data-k="${k}" aria-pressed="${S.av===k}" aria-label="Avatar ${k+1}"><svg viewBox="0 0 52 52" width="46" height="46"><circle cx="26" cy="26" r="24" fill="${c}"/><circle cx="26" cy="21" r="8" fill="#fff"/><path d="M12 42c3-8 9-11 14-11s11 3 14 11" fill="#fff"/></svg></button>`).join('')}</div></div>
-       <label class="f" for="tm">Tim (kelompok presentasi)<select class="t" id="tm">${TEAMS.map((t,k)=>`<option value="${k}" ${S.team===k?'selected':''}>${t}</option>`).join('')}</select></label>
-       <button class="btn" type="submit">Simpan profil</button><span id="saved" class="note" role="status"></span>
-     </form>
-     <div style="display:grid;gap:16px"><div class="panel" style="display:grid;gap:10px"><div class="stat"><span>Level</span><b>${level()[1]}</b></div><div class="meter"><i style="width:${nextL?Math.round(S.xp/nextL[0]*100):100}%"></i></div><span class="note">${nextL?`${nextL[0]-S.xp} XP lagi menuju ${nextL[1]}`:'Level tertinggi tercapai!'}</span></div>
-      <div class="panel" style="display:grid;gap:12px"><b>Koleksi lencana (${S.badges.length}/${BADGES.length})</b><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges.includes(b.id)?'':'locked'}">${badgeSVG(b)}${b.name}<small>${b.how}</small></div>`).join('')}</div></div>
-      <div class="panel row" style="justify-content:space-between"><span class="note">Mulai dari awal? Semua XP dan lencana di perangkat ini akan dihapus.</span>${confirmReset?`<span class="row"><button class="btn" id="rsY" type="button" style="background:var(--bad);color:#fff">Ya, hapus</button><button class="btn alt" id="rsN" type="button">Batal</button></span>`:`<button class="btn alt" id="rs" type="button">Atur ulang</button>`}</div></div></div></section>`;
-    app.querySelectorAll('.av').forEach(b=>b.onclick=()=>{S.av=+b.dataset.k;app.querySelectorAll('.av').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-    document.getElementById('pf').onsubmit=e=>{e.preventDefault();S.nick=document.getElementById('nk').value.trim().slice(0,16);S.team=+document.getElementById('tm').value;save();document.getElementById('saved').textContent='Profil tersimpan.'};
-    const rs=document.getElementById('rs');if(rs)rs.onclick=()=>{confirmReset=true;render()};
-    const y=document.getElementById('rsY');if(y)y.onclick=()=>{S={nick:'',av:0,team:0,xp:0,best:{},badges:[]};save();confirmReset=false;render()};
-    const n=document.getElementById('rsN');if(n)n.onclick=()=>{confirmReset=false;render()};
-  }
-  render();
+  const P=me();
+  const nextL=LEVELS.find(l=>l[0]>P.xp);
+  app.innerHTML=`<section class="view"><div class="row" style="gap:14px">${avatar(P.av,64)}<div><span class="eyebrow">Profilku</span><h1>${esc(P.nick)}</h1><span class="note">Kelas ${esc(P.kelas)} · Absen ${P.absen} · Tim ${P.team}</span></div></div>
+   <div class="grid2"><div class="panel" style="display:grid;gap:10px"><div class="stat"><span>Level</span><b>${level(P.xp)[1]}</b></div><div class="meter"><i style="width:${nextL?Math.round(P.xp/nextL[0]*100):100}%"></i></div><span class="note">${nextL?`${nextL[0]-P.xp} XP lagi menuju ${nextL[1]}`:'Level tertinggi tercapai!'}</span>
+     <table class="board"><tbody>${MISSIONS.map(m=>`<tr><td>${m.name}</td><td class="stars">${starHTML(stars(P.best[m.id]||0))}</td><td class="n">${P.best[m.id]||0}</td></tr>`).join('')}<tr><td>Kuis Akhir</td><td></td><td class="n">${P.best.kuis??'–'}</td></tr></tbody></table></div>
+    <div class="panel" style="display:grid;gap:12px"><b>Koleksi lencana (${P.badges.length}/${BADGES.length})</b><div class="badges">${BADGES.map(b=>`<div class="badge ${P.badges.includes(b.id)?'':'locked'}">${badgeSVG(b)}${b.name}<small>${b.how}</small></div>`).join('')}</div></div></div>
+   <div class="panel row between"><span class="note">Sudah selesai bermain? Keluar agar teman lain bisa memakai komputer ini. Kemajuanmu tetap tersimpan.</span><button class="btn alt" id="out">Keluar / Ganti pemain</button></div>
+  </section>`;
+  document.getElementById('out').onclick=()=>{CUR=null;saveAll();go('#beranda')};
 }
 
 function petunjuk(){
   app.innerHTML=`<section class="view"><div style="display:grid;gap:8px"><span class="eyebrow">Petunjuk</span><h1>Cara bermain dan cara memakai di kelas</h1></div>
-   <div class="map" style="grid-template-columns:repeat(2,1fr)">
-    <div class="panel" style="display:grid;gap:8px"><h3>Untuk siswa</h3><ol style="margin:0;padding-left:1.2em;display:grid;gap:6px"><li>Isi profil dengan nama panggilan dan pilih timmu.</li><li>Buka Peta Misi dan mulai dari Distrik Dampak.</li><li>Jawaban benar pada percobaan pertama = 10 XP, percobaan kedua = 5 XP. Tiga benar berturut-turut = bonus 5 XP.</li><li>Baca penjelasan Robi setiap selesai menjawab.</li><li>Skor 60 membuka misi berikutnya; skor 100 memberi 3 bintang.</li></ol></div>
-    <div class="panel" style="display:grid;gap:8px"><h3>Untuk guru</h3><p style="margin:0">Dimainkan ±20 menit setelah presentasi kelompok bab Dampak Sosial Informatika, agar setiap siswa memahami semua subbab (3A–3C), tidak hanya subbab kelompoknya. Hasil misi dapat dibahas bersama sebagai kesimpulan. Papan Tim memakai XP kelompok untuk mendorong kerja sama, bukan persaingan perorangan.</p></div>
-    <div class="panel" style="display:grid;gap:8px"><h3>Tujuan pembelajaran</h3><ol style="margin:0;padding-left:1.2em"><li>Membedakan dampak positif dan negatif internet.</li><li>Memilih tindakan aman untuk melindungi data pribadi.</li><li>Menunjukkan sikap santun dan bertanggung jawab saat berinternet.</li></ol></div>
-    <div class="panel" style="display:grid;gap:8px"><h3>Tentang media</h3><p style="margin:0">Prototipe v0.1 untuk UTS Teknologi Pembelajaran. Tidak memerlukan akun dan tidak mengumpulkan data pribadi; kemajuan tersimpan di peramban perangkat yang dipakai. Semua ilustrasi dibuat sendiri.</p></div>
+   <div class="grid2">
+    <div class="panel" style="display:grid;gap:8px"><h3>Untuk siswa</h3><ol style="margin:0;padding-left:1.2em;display:grid;gap:6px"><li>Tekan <b>Mulai Bermain</b>, lalu isi kelas, nomor absen, nama panggilan, tim, dan avatar.</li><li>Di Peta Misi, mulai dari <b>Distrik Dampak</b>. Baca kartu pengetahuan, lalu jawab tantangan.</li><li>Benar pada percobaan pertama = 10 XP, percobaan kedua = 5 XP. Tiga benar berturut-turut = bonus 5 XP.</li><li>Skor 60 membuka misi berikutnya, skor 100 memberi 3 bintang.</li><li>Setelah ketiga misi selesai, kerjakan <b>Kuis Akhir</b>. Nilai minimal ${CONFIG.KKTP}.</li><li>Tekan 🔈 <b>Bacakan</b> jika ingin soal dibacakan.</li><li>Selesai bermain, buka <b>Profilku</b> lalu tekan <b>Keluar</b>.</li></ol></div>
+    <div class="panel" style="display:grid;gap:8px"><h3>Untuk guru</h3><ol style="margin:0;padding-left:1.2em;display:grid;gap:6px"><li>Digunakan pada Pertemuan 2 setelah presentasi PowerPoint (±25 menit).</li><li>Tim dibagi berdasarkan baris tempat duduk (Tim 1–${CONFIG.JUMLAH_TIM}).</li><li>Setiap misi dan kuis yang selesai otomatis terkirim ke Google Sheets guru (jika sudah diatur). Saat internet putus, nilai disimpan dulu dan dikirim otomatis setelah tersambung.</li><li>Pengaturan, uji koneksi, dan unduh rekap ada di <a href="#guru">Mode Guru</a>.</li></ol></div>
+    <div class="panel" style="display:grid;gap:8px"><h3>Tujuan pembelajaran</h3><ol style="margin:0;padding-left:1.2em"><li>Membedakan dampak positif dan negatif internet (Distrik Dampak).</li><li>Menerapkan cara aman melindungi data pribadi (Benteng Data).</li><li>Menunjukkan sikap santun dan bertanggung jawab di internet (Alun-Alun Santun).</li></ol></div>
+    <div class="panel" style="display:grid;gap:8px"><h3>Tentang media</h3><p style="margin:0">Misi Warganet Bijak v${CONFIG.VERSI}, media gamifikasi berbasis web untuk Informatika Kelas VI SD, dikembangkan dengan model ADDIE oleh Andifa Fais Pratama (K3524006), PTIK FKIP UNS. Media hanya menyimpan kelas, nomor absen, nama panggilan, tim, dan skor. Semua ilustrasi dibuat sendiri.</p></div>
    </div></section>`;
 }
 
-hud();route();
+function guru(){
+  if(!sessionStorage.getItem('wb.guruOk')){
+    app.innerHTML=`<section class="view" style="max-width:460px;margin:0 auto;width:100%"><div style="display:grid;gap:8px"><span class="eyebrow">Mode Guru</span><h1>Masukkan PIN guru</h1></div>
+     <form class="panel form" id="pf"><label class="f">PIN<input class="t" id="pin" type="password" inputmode="numeric" autocomplete="off"></label><span class="err" id="er" role="alert"></span><button class="btn">Masuk</button></form></section>`;
+    document.getElementById('pf').onsubmit=e=>{e.preventDefault();if(document.getElementById('pin').value===pinGuru()){sessionStorage.setItem('wb.guruOk','1');guru()}else document.getElementById('er').textContent='PIN salah.'};
+    return;
+  }
+  const n=Object.keys(PLAYERS).length;
+  app.innerHTML=`<section class="view"><div class="row between"><div style="display:grid;gap:6px"><span class="eyebrow">Mode Guru</span><h1>Pengaturan & Rekap</h1></div><button class="btn alt" id="lo">Keluar Mode Guru</button></div>
+   <div class="grid2">
+    <form class="panel form" id="gf">
+     <h3>Google Sheets</h3>
+     <label class="f">URL Web App (Apps Script)<input class="t" id="url" value="${esc(GURU.url||CONFIG.SHEETS_URL)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+     <span class="note">${CONFIG.SHEETS_URL?'URL sudah tertanam di file media. Isian di sini hanya berlaku di komputer ini.':'Agar berlaku di semua komputer, tempel URL ini ke CONFIG.SHEETS_URL di file index.html sebelum diunggah.'}</span>
+     <label class="f">Daftar kelas (pisahkan dengan koma)<input class="t" id="kls" value="${esc(kelasList().join(', '))}"></label>
+     <label class="row" style="font-weight:800"><input type="checkbox" id="brd" ${GURU.board?'checked':''}> Tampilkan Papan Tim kepada siswa</label>
+     <label class="f">Ganti PIN guru (kosongkan jika tidak diganti)<input class="t" id="np" type="password" inputmode="numeric"></label>
+     <div class="row"><button class="btn">Simpan</button><button class="btn alt" type="button" id="tst">Uji koneksi</button></div>
+     <div id="gm" role="status"></div>
+    </form>
+    <div class="panel" style="display:grid;gap:12px;align-content:start">
+     <h3>Komputer ini</h3>
+     <div class="stat"><span>ID perangkat</span><b>${DEV}</b></div>
+     <div class="stat"><span>Pemain tersimpan</span><b>${n}</b></div>
+     <div class="stat"><span>Riwayat hasil</span><b>${LOG.length}</b></div>
+     <div class="stat"><span>Menunggu terkirim</span><b id="qn">${QUEUE.length}</b></div>
+     <div class="row"><button class="btn alt" id="csv">⬇ Unduh rekap (CSV)</button><button class="btn alt" id="fl">↻ Kirim ulang antrean</button></div>
+     <hr style="border:0;border-top:2px solid var(--line);width:100%">
+     <span class="note">Hapus semua pemain dan riwayat di komputer ini (misalnya untuk tahun ajaran baru). Data di Google Sheets tidak terhapus.</span>
+     <div id="rz"><button class="btn warn" id="rs">Hapus data komputer ini</button></div>
+    </div></div>
+   <div class="panel" style="overflow-x:auto"><h3 style="margin-bottom:8px">Pemain di komputer ini</h3><table class="board"><thead><tr><th>Kelas</th><th>Absen</th><th>Nama</th><th>Tim</th><th class="n">M1</th><th class="n">M2</th><th class="n">M3</th><th class="n">Kuis</th><th class="n">XP</th></tr></thead><tbody>
+   ${Object.values(PLAYERS).sort((a,b)=>a.kelas.localeCompare(b.kelas)||a.absen-b.absen).map(p=>`<tr><td>${esc(p.kelas)}</td><td>${p.absen}</td><td>${esc(p.nick)}</td><td>${p.team}</td><td class="n">${p.best.m1??'–'}</td><td class="n">${p.best.m2??'–'}</td><td class="n">${p.best.m3??'–'}</td><td class="n">${p.best.kuis??'–'}</td><td class="n">${p.xp}</td></tr>`).join('')||'<tr><td colspan="9" class="note">Belum ada pemain.</td></tr>'}
+   </tbody></table></div></section>`;
+  const gm=document.getElementById('gm');
+  document.getElementById('lo').onclick=()=>{sessionStorage.removeItem('wb.guruOk');go('#beranda')};
+  document.getElementById('gf').onsubmit=e=>{e.preventDefault();
+    const u=document.getElementById('url').value.trim();
+    if(u&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){gm.innerHTML='<div class="msg bad">URL harus diawali https://script.google.com/</div>';return}
+    GURU.url=u===CONFIG.SHEETS_URL?'':u;
+    GURU.kelas=document.getElementById('kls').value.split(',').map(s=>s.trim()).filter(Boolean);
+    GURU.board=document.getElementById('brd').checked;
+    const np=document.getElementById('np').value.trim();if(np)GURU.pin=np;
+    saveGuru();hud();flush();gm.innerHTML='<div class="msg ok">Pengaturan tersimpan.</div>'};
+  document.getElementById('tst').onclick=async()=>{const u=document.getElementById('url').value.trim();if(!u){gm.innerHTML='<div class="msg bad">Isi URL terlebih dahulu.</div>';return}
+    gm.innerHTML='<div class="msg">Menguji koneksi…</div>';
+    try{const r=await fetch(u+(u.includes('?')?'&':'?')+'action=ping&t='+Date.now());const j=await r.json();
+      gm.innerHTML=j.ok?`<div class="msg ok">Terhubung ke spreadsheet “${esc(j.nama||'')}”. ${j.url?`<a href="${esc(j.url)}" target="_blank" rel="noopener">Buka spreadsheet</a>`:''}</div>`:'<div class="msg bad">Server menjawab, tetapi ada masalah.</div>'}
+    catch(e){gm.innerHTML='<div class="msg bad">Gagal terhubung. Periksa URL dan pastikan Web App di-deploy dengan akses “Anyone/Siapa saja”.</div>'}};
+  document.getElementById('csv').onclick=()=>{
+    const cols=['ts','kelas','absen','nama','tim','aktivitas','skor','bintang','benar','jumlah','status','percobaan','xp_didapat','total_xp','durasi_detik','tp1','tp2','tp3','perangkat'];
+    const lines=[cols.join(',')].concat(LOG.map(r=>cols.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(',')));
+    const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rekap_warganet_bijak_'+DEV+'.csv';document.body.appendChild(a);a.click();a.remove()};
+  document.getElementById('fl').onclick=async()=>{await flush();document.getElementById('qn').textContent=QUEUE.length;gm.innerHTML=QUEUE.length?'<div class="msg bad">Masih ada yang belum terkirim. Periksa internet atau URL.</div>':'<div class="msg ok">Antrean kosong, semua nilai sudah dikirim.</div>'};
+  document.getElementById('rs').onclick=()=>{document.getElementById('rz').innerHTML='<div class="row"><button class="btn warn" id="ry">Ya, hapus semua</button><button class="btn alt" id="rn">Batal</button></div>';
+    document.getElementById('ry').onclick=()=>{PLAYERS={};CUR=null;LOG=[];QUEUE=[];saveAll();guru()};document.getElementById('rn').onclick=()=>guru()};
+}
+
+hud();route();flush();
 </script>
 </body>
 </html>
